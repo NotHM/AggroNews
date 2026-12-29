@@ -1,38 +1,31 @@
-# AggroNews 📰⚖️
+# AggroNews
 
-AggroNews is a multi-perspective news aggregator and media bias intelligence platform designed to cut through algorithmic filter bubbles, surface hidden story blindspots, and provide transparent political bias, factuality, and ownership breakdowns across diverse media outlets.
+**AggroNews** is a free, zero-backend, client-side news aggregator and open-source media bias analyzer hosted on GitHub Pages at **https://nothm.github.io/AggroNews/**.
 
-## Architecture & Features
+## Features
 
-- **Multi-Perspective Story Clustering**: Groups articles covering the same breaking events across Left, Center, and Right viewpoints.
-- **Media Bias & Factuality Intelligence**: Outlets rated across political spectra (Left, Lean-Left, Center, Lean-Right, Right) with factuality scores, ownership transparency (conglomerate, public, nonprofit, billionaire, state), and paywall indicators.
-- **Blindspot & Framing Alerts**: Detects stories heavily covered by one side of the political spectrum while being ignored or downplayed by the other.
-- **Zero-Key Live & Snapshot Data**: Operates seamlessly out-of-the-box using cached static snapshots and live zero-key RSS/JSON feeds (`ok.surf`, major international wire services, and RSS feeds across the political spectrum).
-- **Bring Your Own Keys (BYOK)**: Optional integration keys for The Guardian, GNews, Newsdata.io, and GDELT.
-- **Reading Profile & Habit Tracker**: Client-side reading log analytics tracking political diversity, ownership exposure, and ideological balance in consumption habits.
+- **75+ News Feeds & 139+ Unique Publisher Domains**:
+  - **Build-time Snapshot (`scripts/fetch-snapshot.mjs`)**: Runs every 30 minutes via GitHub Actions to aggregate `ok.surf`, Google News topic RSS (`<source url>` extraction), Spaceflight News API v4, HN Algolia, and 70+ balanced Left / Center / Right / International / Business / Science / Tech RSS, Atom, and RDF feeds into `public/data/snapshot.json` (up to 950 round-robin balanced articles).
+  - **Live Client-Side CORS Ingestion (`src/services/newsFetcher.ts`)**: Concurrently pulls `ok.surf`, 16 direct `Access-Control-Allow-Origin: *` RSS/RDF feeds (NYT, Fox News, ABC News, WIRED, CNBC, MarketWatch, DW, Daily Caller), 12 balanced `rss2json` bridge feeds, Spaceflight News API, HN Algolia, plus optional `localStorage` BYOK adapters (The Guardian, GNews, NewsData.io) and opt-in GDELT DOC 2.0.
+- **AggroBias v1.0 — Open-Source Client-Side Bias Engine (`src/lib/biasAnalyzer.ts`, MIT)**:
+  - **Auditable Weighted Framing Lexicons**: 100+ partisan framing phrases across climate, economy, immigration, governance, culture, and media, with longest-phrase masking and 2-word negation dampening.
+  - **Loaded Language, Sensationalism & Fact-Anchor Scoring**: Produces `0–100` Objectivity, Sensationalism (`low` / `moderate` / `high`), and Opinion Marker detection for every article.
+  - **Leave-One-Out Cluster Centroid Divergence**: Compares each headline's IDF-weighted vector against Left vs. Right coverage centroids inside every multi-outlet story cluster.
+  - **Bayesian Empirical Outlet Calibration**: Measures outlet drift against static priors (`public/data/outlets.json`, 165 curated outlets) and scores unrated outlets automatically (`sum / (n + 4) * 1.8`).
+  - **3 Live Scoring Modes**: Switch live between **Hybrid (Default)**, **Pure Open Algo (0% Prior)**, and **Outlet Prior Only**, or tune weights directly in the interactive **`#/algorithm` Bias Algo Lab**.
+- **Blindspot Detection & Side-by-Side Comparison**: Two-column Blindspot Feed (primary + emerging asymmetric coverage), 3-column Left/Center/Right comparison modal with framing keywords and per-article signal chips, and 100% local **My Bias** reading profile with JSON export.
 
-## Local Development & Scripts
+## Local Development
 
 ```bash
-# Install dependencies
 npm install
-
-# Run development server (Vite)
-npm run dev
-
-# Generate fresh news snapshot locally
-npm run snapshot
-
-# Build production bundle
-npm run build
-
-# Type check
-npm run typecheck
-
-# Run tests
-npm run test
+npm run snapshot   # Refresh public/data/snapshot.json from 75+ live feeds
+npm run dev        # Start Vite dev server
+npm run typecheck  # TypeScript check
+npm test           # Run Vitest unit suite
+npm run build      # Build production bundle into dist/
 ```
 
-## Deployment
+## License
 
-AggroNews is automatically built and deployed to GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`) every 30 minutes and on pushes to `main`.
+MIT

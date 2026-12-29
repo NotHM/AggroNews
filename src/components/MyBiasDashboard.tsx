@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ReadingProfile } from '../types';
 import { getReadingProfile, clearReadingHistory, exportReadingHistoryJson } from '../lib/readingHistory';
+import { sanitizeExternalUrl } from '../services/newsFetcher';
 
 interface MyBiasDashboardProps {
   onRefreshTrigger?: number;
@@ -139,7 +140,7 @@ export const MyBiasDashboard: React.FC<MyBiasDashboardProps> = ({ onRefreshTrigg
             {recent.map((entry, idx) => (
               <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', padding: '0.75rem', background: 'var(--surface-subtle)', borderRadius: '6px', gap: '1rem' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
-                  <a href={entry.url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: 'var(--font-serif)', fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)', textDecoration: 'none' }}>
+                  <a href={sanitizeExternalUrl(entry.url) || '#'} target="_blank" rel="noopener noreferrer" style={{ fontFamily: 'var(--font-serif)', fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)', textDecoration: 'none' }}>
                     {entry.title}
                   </a>
                   <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', display: 'flex', gap: '1rem' }}>

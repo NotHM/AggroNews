@@ -33,7 +33,7 @@ export const Header: React.FC<HeaderProps> = ({
           <a href="#/" className="masthead-brand" onClick={(e) => { e.preventDefault(); onNavigate('#/'); }}>
             AggroNews
           </a>
-          <div className="masthead-tagline">Every side. Zero backend.</div>
+          <div className="masthead-tagline">Every side. Open-source bias engine. Zero backend.</div>
         </div>
         <div className="masthead-meta">
           <span>{formattedDate}</span>
@@ -63,6 +63,15 @@ export const Header: React.FC<HeaderProps> = ({
           </li>
           <li>
             <a
+              href="#/algorithm"
+              className={`nav-link ${currentRoute === '#/algorithm' ? 'active' : ''}`}
+              onClick={(e) => { e.preventDefault(); onNavigate('#/algorithm'); }}
+            >
+              Bias Algo
+            </a>
+          </li>
+          <li>
+            <a
               href="#/my-bias"
               className={`nav-link ${currentRoute === '#/my-bias' ? 'active' : ''}`}
               onClick={(e) => { e.preventDefault(); onNavigate('#/my-bias'); }}
@@ -77,10 +86,10 @@ export const Header: React.FC<HeaderProps> = ({
             id="search-stories"
             type="text"
             className="search-input"
-            placeholder="Search stories & topics..."
+            placeholder="Search stories & outlets..."
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            aria-label="Search stories and topics"
+            aria-label="Search stories and outlets"
           />
           <button
             id="open-settings-btn"
@@ -88,7 +97,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={onOpenSettings}
             title="Sources, API Keys & Directory"
           >
-            Sources & Settings
+            Sources &amp; Settings
           </button>
         </div>
       </div>

@@ -4,6 +4,63 @@ export type OwnershipType = 'independent' | 'public' | 'nonprofit' | 'conglomera
 export type TopicCategory = 'all' | 'world' | 'us' | 'politics' | 'business' | 'technology' | 'science' | 'health';
 export type ArticleCategory = Exclude<TopicCategory, 'all'>;
 
+export type BiasEngineMode = 'hybrid' | 'algo-only' | 'outlet-only';
+
+export interface BiasAlgoWeights {
+  priorWeight: number;      // default 0.50 (0 in algo-only, 1 in outlet-only)
+  lexicalWeight: number;    // default 0.30
+  divergenceWeight: number; // default 0.20
+}
+
+export interface BiasAlgoConfig {
+  mode: BiasEngineMode;
+  weights: BiasAlgoWeights;
+}
+
+export interface BiasSignalMatch {
+  term: string;
+  category: 'left-framing' | 'right-framing' | 'loaded-language' | 'fact-anchor' | 'opinion-marker';
+  weight: number;
+  count: number;
+}
+
+export interface ArticleBiasAnalysis {
+  algoVersion: string;
+  method: BiasEngineMode;
+  priorScore: number | null;
+  lexicalScore: number;
+  clusterDivergenceScore: number;
+  empiricalOutletScore: number;
+  finalScore: number;
+  predictedBias: BiasRating;
+  confidence: number;
+  objectivityScore: number;
+  sensationalismScore: number;
+  sensationalismLevel: 'low' | 'moderate' | 'high';
+  isOpinion: boolean;
+  matchedSignals: BiasSignalMatch[];
+}
+
+export interface OutletEmpiricalStats {
+  domain: string;
+  name: string;
+  articleCount: number;
+  priorBias: BiasRating;
+  priorScore: number | null;
+  measuredScore: number;
+  measuredBias: BiasRating;
+  avgObjectivity: number;
+  avgSensationalism: number;
+  driftFromPrior: number | null;
+}
+
+export interface ClusterAnalysisSummary {
+  avgObjectivity: number;
+  avgSensationalism: number;
+  rhetoricalSpread: number;
+  algoRatedCount: number;
+}
+
 export interface OutletInfo {
   domain: string;
   name: string;
@@ -33,6 +90,7 @@ export interface RawArticle {
 
 export interface EnrichedArticle extends RawArticle {
   outlet: OutletInfo;
+  analysis?: ArticleBiasAnalysis;
 }
 
 export interface BiasBreakdown {
@@ -77,6 +135,7 @@ export interface StoryCluster {
   framing: FramingComparison;
   keywords: string[];
   rankScore: number;
+  analysisSummary?: ClusterAnalysisSummary;
 }
 
 export interface SourceStatus {

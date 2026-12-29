@@ -4,6 +4,37 @@ import { OutletInfo } from '../types';
 let cachedRegistry: Record<string, OutletInfo> | null = null;
 let registryPromise: Promise<Record<string, OutletInfo>> | null = null;
 
+export function parseOutletRegistryPayload(data: unknown): Record<string, OutletInfo> {
+  const registry: Record<string, OutletInfo> = {};
+  if (!data || typeof data !== 'object') {
+    return registry;
+  }
+
+  let list: OutletInfo[] = [];
+  if (Array.isArray(data)) {
+    list = data as OutletInfo[];
+  } else if ('outlets' in data && Array.isArray((data as { outlets?: unknown }).outlets)) {
+    list = (data as { outlets: OutletInfo[] }).outlets;
+  } else {
+    list = Object.entries(data as Record<string, unknown>)
+      .filter(([, value]) => value && typeof value === 'object' && 'bias' in (value as Record<string, unknown>))
+      .map(([key, value]) => {
+        const entry = value as OutletInfo;
+        return entry.domain ? entry : { ...entry, domain: key };
+      });
+  }
+
+  for (const outlet of list) {
+    if (outlet && outlet.domain) {
+      const norm = normalizeDomain(outlet.domain);
+      if (norm) {
+        registry[norm] = { ...outlet, domain: norm };
+      }
+    }
+  }
+  return registry;
+}
+
 export async function loadOutletRegistry(): Promise<Record<string, OutletInfo>> {
   if (cachedRegistry) return cachedRegistry;
   if (registryPromise) return registryPromise;
@@ -17,18 +48,12 @@ export async function loadOutletRegistry(): Promise<Record<string, OutletInfo>> 
         throw new Error(`Failed to load outlets.json: ${res.status}`);
       }
       const data = await res.json();
-      const registry: Record<string, OutletInfo> = {};
-      const list: OutletInfo[] = Array.isArray(data) ? data : data.outlets || [];
-      for (const outlet of list) {
-        if (outlet.domain) {
-          const norm = normalizeDomain(outlet.domain);
-          registry[norm] = outlet;
-        }
-      }
+      const registry = parseOutletRegistryPayload(data);
       cachedRegistry = registry;
       return registry;
     } catch (err) {
       console.warn('Failed to load outlet registry, using empty registry fallback', err);
+      registryPromise = null;
       return {};
     }
   })();
@@ -81,18 +106,24 @@ export function extractDomainFromIconUrl(iconUrl?: string): string | null {
       }
     }
     const u = new URL(iconUrl.startsWith('http') ? iconUrl : `https://${iconUrl}`);
-    for (const [_, val] of u.searchParams.entries()) {
+    for (const [, val] of u.searchParams.entries()) {
       if (val.startsWith('http://') || val.startsWith('https://')) {
         try {
           const inner = new URL(val);
           return normalizeDomain(inner.hostname);
-        } catch {}
+        } catch {
+          // ignore malformed inner URL
+        }
       }
     }
     return normalizeDomain(u.hostname);
   } catch {
     return null;
   }
+}
+
+function normalizeLabel(s: string): string {
+  return s.toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
 export function resolveOutlet(
@@ -102,32 +133,68 @@ export function resolveOutlet(
 ): OutletInfo {
   const normDomain = normalizeDomain(domain);
 
-  if (registry[normDomain]) {
+  if (normDomain && registry[normDomain]) {
     return registry[normDomain];
   }
 
-  for (const regDomain of Object.keys(registry)) {
-    if (normDomain === regDomain || normDomain.endsWith('.' + regDomain)) {
-      return registry[regDomain];
+  if (normDomain) {
+    const keys = Object.keys(registry);
+    // Prefer longest suffix match first (e.g. abcnews.go.com before go.com)
+    let bestMatch: OutletInfo | null = null;
+    let bestLen = 0;
+    for (const regDomain of keys) {
+      if (normDomain === regDomain || normDomain.endsWith('.' + regDomain)) {
+        if (regDomain.length > bestLen) {
+          bestLen = regDomain.length;
+          bestMatch = registry[regDomain];
+        }
+      }
     }
+    if (bestMatch) return bestMatch;
   }
 
   if (sourceName) {
     const cleanSource = sourceName.trim().toLowerCase();
-    for (const regDomain of Object.keys(registry)) {
+    const compactSource = normalizeLabel(cleanSource);
+    const keys = Object.keys(registry);
+
+    // Exact name or alias match (case- and punctuation-insensitive)
+    for (const regDomain of keys) {
       const outlet = registry[regDomain];
-      if (outlet.name.toLowerCase() === cleanSource) {
+      if (outlet.name.toLowerCase() === cleanSource || normalizeLabel(outlet.name) === compactSource) {
         return outlet;
       }
-      if (outlet.aliases && outlet.aliases.some(a => a.toLowerCase() === cleanSource)) {
+      if (outlet.aliases && outlet.aliases.some(a => a.toLowerCase() === cleanSource || normalizeLabel(a) === compactSource)) {
         return outlet;
       }
     }
-    for (const regDomain of Object.keys(registry)) {
-      const outlet = registry[regDomain];
-      if (cleanSource.includes(outlet.name.toLowerCase()) || outlet.name.toLowerCase().includes(cleanSource)) {
-        return outlet;
+
+    // Safe substring fallback only for sufficiently long labels to prevent false positives like "it" or "us"
+    if (cleanSource.length >= 4) {
+      let bestAliasMatch: OutletInfo | null = null;
+      let bestAliasLen = 0;
+      for (const regDomain of keys) {
+        const outlet = registry[regDomain];
+        const nameLower = outlet.name.toLowerCase();
+        if (nameLower.length >= 4 && (cleanSource.includes(nameLower) || nameLower.includes(cleanSource))) {
+          if (nameLower.length > bestAliasLen) {
+            bestAliasLen = nameLower.length;
+            bestAliasMatch = outlet;
+          }
+        }
+        if (outlet.aliases) {
+          for (const alias of outlet.aliases) {
+            const alLower = alias.toLowerCase();
+            if (alLower.length >= 4 && (cleanSource.includes(alLower) || (cleanSource.length >= 6 && alLower.includes(cleanSource)))) {
+              if (alLower.length > bestAliasLen) {
+                bestAliasLen = alLower.length;
+                bestAliasMatch = outlet;
+              }
+            }
+          }
+        }
       }
+      if (bestAliasMatch) return bestAliasMatch;
     }
   }
 

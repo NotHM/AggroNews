@@ -17,6 +17,20 @@ const FACTUALITY_RANKS: Record<FactualityRating, number> = {
   'unknown': 1,
 };
 
+function getEffectiveBias(art: EnrichedArticle): BiasRating {
+  if (art.analysis) {
+    return art.analysis.predictedBias;
+  }
+  return art.outlet?.bias || 'unrated';
+}
+
+function getEffectiveBiasScore(art: EnrichedArticle): number {
+  if (art.analysis) {
+    return art.analysis.finalScore;
+  }
+  return art.outlet?.biasScore ?? 0;
+}
+
 export function computeBiasBreakdown(articles: EnrichedArticle[]): BiasBreakdown {
   const buckets: Record<Exclude<BiasRating, 'lean-left' | 'lean-right'> | 'leanLeft' | 'leanRight', Set<string>> = {
     left: new Set(),
@@ -31,7 +45,7 @@ export function computeBiasBreakdown(articles: EnrichedArticle[]): BiasBreakdown
 
   for (const art of articles) {
     const domain = art.domain || art.outlet?.domain || 'unknown';
-    const bias = art.outlet?.bias || 'unrated';
+    const bias = getEffectiveBias(art);
     domainBiasMap.set(domain, bias);
   }
 
@@ -102,10 +116,16 @@ export function selectNeutralRepresentative(articles: EnrichedArticle[]): Enrich
   }
 
   const sorted = [...articles].sort((a, b) => {
-    const scoreA = Math.abs(a.outlet?.biasScore ?? 0);
-    const scoreB = Math.abs(b.outlet?.biasScore ?? 0);
-    if (scoreA !== scoreB) {
+    const scoreA = Math.abs(getEffectiveBiasScore(a));
+    const scoreB = Math.abs(getEffectiveBiasScore(b));
+    if (Math.abs(scoreA - scoreB) > 0.1) {
       return scoreA - scoreB;
+    }
+
+    const objA = a.analysis?.objectivityScore ?? 50;
+    const objB = b.analysis?.objectivityScore ?? 50;
+    if (Math.abs(objA - objB) >= 8) {
+      return objB - objA;
     }
 
     const factA = FACTUALITY_RANKS[a.outlet?.factuality || 'unknown'];
@@ -195,7 +215,8 @@ export function computeFramingComparison(articles: EnrichedArticle[]): FramingCo
   };
 
   for (const art of articles) {
-    const bias = art.outlet?.bias || 'unrated';
+    const bias = getEffectiveBias(art);
+    if (bias === 'unrated') continue;
     const tokens = tokenize(art.title);
     let targetMap = centerTermsMap;
     if (bias === 'left' || bias === 'lean-left') {
@@ -225,14 +246,10 @@ export function computeFramingComparison(articles: EnrichedArticle[]): FramingCo
     return entries.slice(0, 4).map(e => e[0]);
   };
 
-  const leftTerms = getTopTerms(leftTermsMap, [centerTermsMap, rightTermsMap]);
-  const centerTerms = getTopTerms(centerTermsMap, [leftTermsMap, rightTermsMap]);
-  const rightTerms = getTopTerms(rightTermsMap, [leftTermsMap, centerTermsMap]);
-
   return {
-    leftTerms,
-    centerTerms,
-    rightTerms,
+    leftTerms: getTopTerms(leftTermsMap, [centerTermsMap, rightTermsMap]),
+    centerTerms: getTopTerms(centerTermsMap, [leftTermsMap, rightTermsMap]),
+    rightTerms: getTopTerms(rightTermsMap, [leftTermsMap, centerTermsMap]),
   };
 }
 

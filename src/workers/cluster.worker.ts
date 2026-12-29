@@ -1,11 +1,18 @@
-import { buildStoryClusters } from '../lib/clustering';
-import { RawArticle, OutletInfo } from '../types';
+import { analyzeAndClusterCorpus } from '../lib/clustering';
+import { BiasAlgoConfig, OutletInfo, RawArticle } from '../types';
 
-self.onmessage = (event: MessageEvent<{ id: string; articles: RawArticle[]; registry: Record<string, OutletInfo> }>) => {
-  const { id, articles, registry } = event.data;
+self.onmessage = (
+  event: MessageEvent<{
+    id: string;
+    articles: RawArticle[];
+    registry: Record<string, OutletInfo>;
+    algoConfig?: Partial<BiasAlgoConfig>;
+  }>
+) => {
+  const { id, articles, registry, algoConfig } = event.data;
   try {
-    const clusters = buildStoryClusters(articles, registry);
-    self.postMessage({ id, clusters });
+    const result = analyzeAndClusterCorpus(articles, registry, algoConfig);
+    self.postMessage({ id, clusters: result.clusters, outletStats: result.outletStats });
   } catch (err: any) {
     self.postMessage({ id, error: err?.message || 'Clustering failed' });
   }

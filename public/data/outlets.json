@@ -1,399 +1,45 @@
 {
-  "nytimes.com": {
-    "domain": "nytimes.com",
-    "name": "The New York Times",
+  "404media.co": {
+    "domain": "404media.co",
+    "name": "404 Media",
     "bias": "lean-left",
     "biasScore": -0.8,
     "factuality": "high",
-    "ownershipType": "conglomerate",
-    "owner": "The New York Times Company (Public)",
+    "ownershipType": "independent",
+    "owner": "Journalist-Owned Cooperative",
     "country": "US",
     "paywall": true,
-    "aliases": ["New York Times", "NYT", "The New York Times"]
+    "aliases": [
+      "404 Media"
+    ]
   },
-  "theguardian.com": {
-    "domain": "theguardian.com",
-    "name": "The Guardian",
-    "bias": "left",
-    "biasScore": -1.5,
+  "9news.com": {
+    "domain": "9news.com",
+    "name": "9News",
+    "bias": "center",
+    "biasScore": 0,
     "factuality": "high",
-    "ownershipType": "nonprofit",
-    "owner": "Scott Trust Limited",
-    "country": "GB",
-    "paywall": false,
-    "aliases": ["Guardian", "The Guardian", "Guardian World"]
-  },
-  "foxnews.com": {
-    "domain": "foxnews.com",
-    "name": "Fox News",
-    "bias": "right",
-    "biasScore": 1.7,
-    "factuality": "mixed",
     "ownershipType": "conglomerate",
-    "owner": "Fox Corporation (Murdoch family)",
+    "owner": "TEGNA Inc.",
     "country": "US",
     "paywall": false,
-    "aliases": ["Fox News", "Fox", "FOX News"]
+    "aliases": [
+      "9News"
+    ]
   },
-  "wsj.com": {
-    "domain": "wsj.com",
-    "name": "The Wall Street Journal",
-    "bias": "lean-right",
-    "biasScore": 0.7,
-    "factuality": "very-high",
-    "ownershipType": "conglomerate",
-    "owner": "News Corp (Rupert Murdoch)",
-    "country": "US",
-    "paywall": true,
-    "aliases": ["WSJ", "Wall Street Journal", "The Wall Street Journal"]
-  },
-  "reuters.com": {
-    "domain": "reuters.com",
-    "name": "Reuters",
-    "bias": "center",
-    "biasScore": 0.0,
-    "factuality": "very-high",
-    "ownershipType": "conglomerate",
-    "owner": "Thomson Reuters Corporation",
-    "country": "GB",
-    "paywall": false,
-    "aliases": ["Reuters", "Reuters News"]
-  },
-  "apnews.com": {
-    "domain": "apnews.com",
-    "name": "Associated Press",
-    "bias": "center",
-    "biasScore": 0.0,
-    "factuality": "very-high",
-    "ownershipType": "nonprofit",
-    "owner": "Associated Press Cooperative",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["AP News", "Associated Press", "AP"]
-  },
-  "bbc.com": {
-    "domain": "bbc.com",
-    "name": "BBC News",
-    "bias": "center",
-    "biasScore": -0.1,
+  "abc.net.au": {
+    "domain": "abc.net.au",
+    "name": "ABC News (Australia)",
+    "bias": "lean-left",
+    "biasScore": -0.3,
     "factuality": "very-high",
     "ownershipType": "public",
-    "owner": "British Public (BBC)",
-    "country": "GB",
+    "owner": "Australian Broadcasting Corporation",
+    "country": "AU",
     "paywall": false,
-    "aliases": ["BBC News", "BBC", "BBC World"]
-  },
-  "cnn.com": {
-    "domain": "cnn.com",
-    "name": "CNN",
-    "bias": "lean-left",
-    "biasScore": -0.9,
-    "factuality": "mostly-factual",
-    "ownershipType": "conglomerate",
-    "owner": "Warner Bros. Discovery",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["CNN", "CNN News"]
-  },
-  "nypost.com": {
-    "domain": "nypost.com",
-    "name": "New York Post",
-    "bias": "right",
-    "biasScore": 1.6,
-    "factuality": "mixed",
-    "ownershipType": "conglomerate",
-    "owner": "News Corp",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["New York Post", "NY Post", "Nypost"]
-  },
-  "washingtonpost.com": {
-    "domain": "washingtonpost.com",
-    "name": "The Washington Post",
-    "bias": "lean-left",
-    "biasScore": -0.8,
-    "factuality": "high",
-    "ownershipType": "billionaire",
-    "owner": "Jeff Bezos",
-    "country": "US",
-    "paywall": true,
-    "aliases": ["Washington Post", "The Washington Post", "WaPo"]
-  },
-  "thehill.com": {
-    "domain": "thehill.com",
-    "name": "The Hill",
-    "bias": "center",
-    "biasScore": 0.0,
-    "factuality": "high",
-    "ownershipType": "conglomerate",
-    "owner": "Nexstar Media Group",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["The Hill", "Hill"]
-  },
-  "politico.com": {
-    "domain": "politico.com",
-    "name": "Politico",
-    "bias": "lean-left",
-    "biasScore": -0.6,
-    "factuality": "high",
-    "ownershipType": "conglomerate",
-    "owner": "Axel Springer SE",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["Politico", "Politico News"]
-  },
-  "axios.com": {
-    "domain": "axios.com",
-    "name": "Axios",
-    "bias": "center",
-    "biasScore": -0.2,
-    "factuality": "high",
-    "ownershipType": "conglomerate",
-    "owner": "Cox Enterprises",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["Axios"]
-  },
-  "bloomberg.com": {
-    "domain": "bloomberg.com",
-    "name": "Bloomberg",
-    "bias": "center",
-    "biasScore": -0.2,
-    "factuality": "very-high",
-    "ownershipType": "billionaire",
-    "owner": "Michael Bloomberg",
-    "country": "US",
-    "paywall": true,
-    "aliases": ["Bloomberg", "Bloomberg News"]
-  },
-  "ft.com": {
-    "domain": "ft.com",
-    "name": "Financial Times",
-    "bias": "center",
-    "biasScore": -0.1,
-    "factuality": "very-high",
-    "ownershipType": "conglomerate",
-    "owner": "Nikkei Inc.",
-    "country": "GB",
-    "paywall": true,
-    "aliases": ["Financial Times", "FT"]
-  },
-  "economist.com": {
-    "domain": "economist.com",
-    "name": "The Economist",
-    "bias": "lean-left",
-    "biasScore": -0.5,
-    "factuality": "very-high",
-    "ownershipType": "conglomerate",
-    "owner": "Economist Group (Pearson / Exor)",
-    "country": "GB",
-    "paywall": true,
-    "aliases": ["The Economist", "Economist"]
-  },
-  "cnbc.com": {
-    "domain": "cnbc.com",
-    "name": "CNBC",
-    "bias": "center",
-    "biasScore": 0.1,
-    "factuality": "high",
-    "ownershipType": "conglomerate",
-    "owner": "Comcast (NBCUniversal)",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["CNBC"]
-  },
-  "forbes.com": {
-    "domain": "forbes.com",
-    "name": "Forbes",
-    "bias": "lean-right",
-    "biasScore": 0.5,
-    "factuality": "mostly-factual",
-    "ownershipType": "conglomerate",
-    "owner": "Integrated Whale Media Investments",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["Forbes"]
-  },
-  "fortune.com": {
-    "domain": "fortune.com",
-    "name": "Fortune",
-    "bias": "center",
-    "biasScore": 0.0,
-    "factuality": "high",
-    "ownershipType": "billionaire",
-    "owner": "Chatchaval Jiaravanon",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["Fortune"]
-  },
-  "businessinsider.com": {
-    "domain": "businessinsider.com",
-    "name": "Business Insider",
-    "bias": "lean-left",
-    "biasScore": -0.8,
-    "factuality": "mostly-factual",
-    "ownershipType": "conglomerate",
-    "owner": "Axel Springer SE",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["Business Insider", "Insider"]
-  },
-  "newsweek.com": {
-    "domain": "newsweek.com",
-    "name": "Newsweek",
-    "bias": "center",
-    "biasScore": 0.0,
-    "factuality": "mostly-factual",
-    "ownershipType": "independent",
-    "owner": "IBT Media",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["Newsweek"]
-  },
-  "usatoday.com": {
-    "domain": "usatoday.com",
-    "name": "USA Today",
-    "bias": "lean-left",
-    "biasScore": -0.6,
-    "factuality": "high",
-    "ownershipType": "conglomerate",
-    "owner": "Gannett",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["USA Today"]
-  },
-  "time.com": {
-    "domain": "time.com",
-    "name": "Time",
-    "bias": "lean-left",
-    "biasScore": -0.7,
-    "factuality": "high",
-    "ownershipType": "billionaire",
-    "owner": "Marc Benioff",
-    "country": "US",
-    "paywall": true,
-    "aliases": ["Time", "TIME"]
-  },
-  "theatlantic.com": {
-    "domain": "theatlantic.com",
-    "name": "The Atlantic",
-    "bias": "lean-left",
-    "biasScore": -0.9,
-    "factuality": "high",
-    "ownershipType": "billionaire",
-    "owner": "Laurene Powell Jobs (Emerson Collective)",
-    "country": "US",
-    "paywall": true,
-    "aliases": ["The Atlantic", "Atlantic"]
-  },
-  "propublica.org": {
-    "domain": "propublica.org",
-    "name": "ProPublica",
-    "bias": "lean-left",
-    "biasScore": -1.0,
-    "factuality": "very-high",
-    "ownershipType": "nonprofit",
-    "owner": "ProPublica Inc.",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["ProPublica"]
-  },
-  "reason.com": {
-    "domain": "reason.com",
-    "name": "Reason",
-    "bias": "lean-right",
-    "biasScore": 0.8,
-    "factuality": "high",
-    "ownershipType": "nonprofit",
-    "owner": "Reason Foundation",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["Reason"]
-  },
-  "nationalreview.com": {
-    "domain": "nationalreview.com",
-    "name": "National Review",
-    "bias": "right",
-    "biasScore": 1.4,
-    "factuality": "high",
-    "ownershipType": "independent",
-    "owner": "National Review Inc.",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["National Review"]
-  },
-  "breitbart.com": {
-    "domain": "breitbart.com",
-    "name": "Breitbart",
-    "bias": "right",
-    "biasScore": 1.9,
-    "factuality": "low",
-    "ownershipType": "independent",
-    "owner": "Breitbart News Network, LLC",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["Breitbart", "Breitbart News"]
-  },
-  "dailywire.com": {
-    "domain": "dailywire.com",
-    "name": "Daily Wire",
-    "bias": "right",
-    "biasScore": 1.8,
-    "factuality": "mixed",
-    "ownershipType": "independent",
-    "owner": "Bentkey Ventures",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["Daily Wire", "The Daily Wire"]
-  },
-  "washingtonexaminer.com": {
-    "domain": "washingtonexaminer.com",
-    "name": "Washington Examiner",
-    "bias": "right",
-    "biasScore": 1.3,
-    "factuality": "mostly-factual",
-    "ownershipType": "conglomerate",
-    "owner": "MediaDC (Anschutz Corporation)",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["Washington Examiner"]
-  },
-  "vox.com": {
-    "domain": "vox.com",
-    "name": "Vox",
-    "bias": "left",
-    "biasScore": -1.4,
-    "factuality": "high",
-    "ownershipType": "conglomerate",
-    "owner": "Vox Media",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["Vox"]
-  },
-  "motherjones.com": {
-    "domain": "motherjones.com",
-    "name": "Mother Jones",
-    "bias": "left",
-    "biasScore": -1.6,
-    "factuality": "high",
-    "ownershipType": "nonprofit",
-    "owner": "Foundation for National Progress",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["Mother Jones"]
-  },
-  "slate.com": {
-    "domain": "slate.com",
-    "name": "Slate",
-    "bias": "left",
-    "biasScore": -1.3,
-    "factuality": "mostly-factual",
-    "ownershipType": "conglomerate",
-    "owner": "Graham Holdings Company",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["Slate"]
+    "aliases": [
+      "ABC Australia"
+    ]
   },
   "abcnews.go.com": {
     "domain": "abcnews.go.com",
@@ -405,55 +51,11 @@
     "owner": "The Walt Disney Company",
     "country": "US",
     "paywall": false,
-    "aliases": ["ABC News", "ABC"]
-  },
-  "cbsnews.com": {
-    "domain": "cbsnews.com",
-    "name": "CBS News",
-    "bias": "lean-left",
-    "biasScore": -0.6,
-    "factuality": "high",
-    "ownershipType": "conglomerate",
-    "owner": "Paramount Global",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["CBS News", "CBS"]
-  },
-  "nbcnews.com": {
-    "domain": "nbcnews.com",
-    "name": "NBC News",
-    "bias": "lean-left",
-    "biasScore": -0.7,
-    "factuality": "high",
-    "ownershipType": "conglomerate",
-    "owner": "Comcast (NBCUniversal)",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["NBC News", "NBC"]
-  },
-  "skynews.com": {
-    "domain": "skynews.com",
-    "name": "Sky News",
-    "bias": "center",
-    "biasScore": 0.1,
-    "factuality": "high",
-    "ownershipType": "conglomerate",
-    "owner": "Comcast (Sky Group)",
-    "country": "GB",
-    "paywall": false,
-    "aliases": ["Sky News", "Sky"]
-  },
-  "dw.com": {
-    "domain": "dw.com",
-    "name": "DW",
-    "bias": "center",
-    "biasScore": -0.1,
-    "factuality": "very-high",
-    "ownershipType": "public",
-    "owner": "German Federal Government",
-    "country": "DE",
-    "paywall": false,
-    "aliases": ["DW", "Deutsche Welle"]
+    "aliases": [
+      "ABC News",
+      "ABC",
+      "abcnews.com"
+    ]
   },
   "aljazeera.com": {
     "domain": "aljazeera.com",
@@ -465,55 +67,54 @@
     "owner": "Government of Qatar",
     "country": "QA",
     "paywall": false,
-    "aliases": ["Al Jazeera", "Al Jazeera English"]
+    "aliases": [
+      "Al Jazeera",
+      "Al Jazeera English"
+    ]
   },
-  "france24.com": {
-    "domain": "france24.com",
-    "name": "France 24",
-    "bias": "center",
-    "biasScore": -0.1,
-    "factuality": "high",
-    "ownershipType": "public",
-    "owner": "France Médias Monde",
-    "country": "FR",
-    "paywall": false,
-    "aliases": ["France 24"]
-  },
-  "theverge.com": {
-    "domain": "theverge.com",
-    "name": "The Verge",
-    "bias": "lean-left",
-    "biasScore": -0.6,
-    "factuality": "high",
-    "ownershipType": "conglomerate",
-    "owner": "Vox Media",
+  "americanthinker.com": {
+    "domain": "americanthinker.com",
+    "name": "American Thinker",
+    "bias": "right",
+    "biasScore": 1.9,
+    "factuality": "low",
+    "ownershipType": "independent",
+    "owner": "American Thinker",
     "country": "US",
     "paywall": false,
-    "aliases": ["The Verge", "Verge"]
+    "aliases": [
+      "American Thinker"
+    ]
   },
-  "techcrunch.com": {
-    "domain": "techcrunch.com",
-    "name": "TechCrunch",
+  "apnews.com": {
+    "domain": "apnews.com",
+    "name": "Associated Press",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "very-high",
+    "ownershipType": "nonprofit",
+    "owner": "Associated Press Cooperative",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "AP News",
+      "Associated Press",
+      "AP"
+    ]
+  },
+  "arstechnica.co.uk": {
+    "domain": "arstechnica.co.uk",
+    "name": "Ars Technica UK",
     "bias": "center",
     "biasScore": -0.2,
-    "factuality": "high",
+    "factuality": "very-high",
     "ownershipType": "conglomerate",
-    "owner": "Apollo Global Management",
-    "country": "US",
+    "owner": "Advance Publications",
+    "country": "GB",
     "paywall": false,
-    "aliases": ["TechCrunch"]
-  },
-  "wired.com": {
-    "domain": "wired.com",
-    "name": "Wired",
-    "bias": "lean-left",
-    "biasScore": -0.8,
-    "factuality": "high",
-    "ownershipType": "conglomerate",
-    "owner": "Condé Nast",
-    "country": "US",
-    "paywall": true,
-    "aliases": ["Wired"]
+    "aliases": [
+      "Ars Technica UK"
+    ]
   },
   "arstechnica.com": {
     "domain": "arstechnica.com",
@@ -525,175 +126,114 @@
     "owner": "Condé Nast",
     "country": "US",
     "paywall": false,
-    "aliases": ["Ars Technica"]
+    "aliases": [
+      "Ars Technica"
+    ]
   },
-  "npr.org": {
-    "domain": "npr.org",
-    "name": "NPR",
-    "bias": "lean-left",
-    "biasScore": -0.8,
-    "factuality": "high",
-    "ownershipType": "public",
-    "owner": "National Public Radio Inc. (Public)",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["NPR"]
-  },
-  "democracynow.org": {
-    "domain": "democracynow.org",
-    "name": "Democracy Now!",
-    "bias": "left",
-    "biasScore": -1.8,
-    "factuality": "high",
-    "ownershipType": "nonprofit",
-    "owner": "Democracy Now Productions",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["Democracy Now!"]
-  },
-  "jacobin.com": {
-    "domain": "jacobin.com",
-    "name": "Jacobin",
-    "bias": "left",
-    "biasScore": -1.9,
-    "factuality": "mostly-factual",
-    "ownershipType": "nonprofit",
-    "owner": "Foundation for the Study of Independent Social Ideas",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["Jacobin"]
-  },
-  "theintercept.com": {
-    "domain": "theintercept.com",
-    "name": "The Intercept",
-    "bias": "left",
-    "biasScore": -1.5,
-    "factuality": "high",
-    "ownershipType": "nonprofit",
-    "owner": "First Look Media",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["The Intercept"]
-  },
-  "huffpost.com": {
-    "domain": "huffpost.com",
-    "name": "HuffPost",
-    "bias": "left",
-    "biasScore": -1.4,
-    "factuality": "mostly-factual",
-    "ownershipType": "conglomerate",
-    "owner": "BuzzFeed Inc.",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["HuffPost", "Huffington Post"]
-  },
-  "salon.com": {
-    "domain": "salon.com",
-    "name": "Salon",
-    "bias": "left",
-    "biasScore": -1.5,
-    "factuality": "mostly-factual",
-    "ownershipType": "independent",
-    "owner": "Salon Media Group",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["Salon"]
-  },
-  "newsmax.com": {
-    "domain": "newsmax.com",
-    "name": "Newsmax",
-    "bias": "right",
-    "biasScore": 1.8,
-    "factuality": "mixed",
-    "ownershipType": "independent",
-    "owner": "Newsmax Media",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["Newsmax"]
-  },
-  "washingtontimes.com": {
-    "domain": "washingtontimes.com",
-    "name": "Washington Times",
-    "bias": "right",
-    "biasScore": 1.3,
-    "factuality": "mixed",
-    "ownershipType": "conglomerate",
-    "owner": "News World Communications (Unification Church)",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["Washington Times"]
-  },
-  "realclearpolitics.com": {
-    "domain": "realclearpolitics.com",
-    "name": "RealClearPolitics",
-    "bias": "lean-right",
-    "biasScore": 0.5,
-    "factuality": "mostly-factual",
-    "ownershipType": "independent",
-    "owner": "RealClearHoldings",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["RealClearPolitics", "RCP"]
-  },
-  "dailycaller.com": {
-    "domain": "dailycaller.com",
-    "name": "Daily Caller",
-    "bias": "right",
-    "biasScore": 1.7,
-    "factuality": "mixed",
-    "ownershipType": "independent",
-    "owner": "Neil Patel & Tucker Carlson",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["Daily Caller"]
-  },
-  "townhall.com": {
-    "domain": "townhall.com",
-    "name": "Townhall",
-    "bias": "right",
-    "biasScore": 1.7,
-    "factuality": "mixed",
-    "ownershipType": "conglomerate",
-    "owner": "Salem Media Group",
-    "country": "US",
-    "paywall": false,
-    "aliases": ["Townhall"]
-  },
-  "cbc.ca": {
-    "domain": "cbc.ca",
-    "name": "CBC",
+  "axios.com": {
+    "domain": "axios.com",
+    "name": "Axios",
     "bias": "center",
     "biasScore": -0.2,
-    "factuality": "very-high",
-    "ownershipType": "public",
-    "owner": "Canadian Crown Corporation",
-    "country": "CA",
-    "paywall": false,
-    "aliases": ["CBC", "CBC News"]
-  },
-  "latimes.com": {
-    "domain": "latimes.com",
-    "name": "Los Angeles Times",
-    "bias": "lean-left",
-    "biasScore": -0.8,
     "factuality": "high",
-    "ownershipType": "billionaire",
-    "owner": "Patrick Soon-Shiong",
+    "ownershipType": "conglomerate",
+    "owner": "Cox Enterprises",
     "country": "US",
-    "paywall": true,
-    "aliases": ["Los Angeles Times", "LA Times"]
+    "paywall": false,
+    "aliases": [
+      "Axios"
+    ]
   },
-  "chicagotribune.com": {
-    "domain": "chicagotribune.com",
-    "name": "Chicago Tribune",
+  "barrons.com": {
+    "domain": "barrons.com",
+    "name": "Barrons",
     "bias": "lean-right",
     "biasScore": 0.4,
     "factuality": "high",
     "ownershipType": "conglomerate",
-    "owner": "Tribune Publishing",
+    "owner": "News Corp (Dow Jones)",
     "country": "US",
     "paywall": true,
-    "aliases": ["Chicago Tribune"]
+    "aliases": [
+      "Barron's",
+      "Barrons"
+    ]
+  },
+  "bbc.co.uk": {
+    "domain": "bbc.co.uk",
+    "name": "BBC News",
+    "bias": "center",
+    "biasScore": -0.2,
+    "factuality": "high",
+    "ownershipType": "public",
+    "owner": "British Broadcasting Corporation (UK Public)",
+    "country": "GB",
+    "paywall": false,
+    "aliases": [
+      "BBC",
+      "BBC World",
+      "BBC Business",
+      "BBC Tech"
+    ]
+  },
+  "bbc.com": {
+    "domain": "bbc.com",
+    "name": "BBC News",
+    "bias": "center",
+    "biasScore": -0.1,
+    "factuality": "very-high",
+    "ownershipType": "public",
+    "owner": "British Public (BBC)",
+    "country": "GB",
+    "paywall": false,
+    "aliases": [
+      "BBC News",
+      "BBC",
+      "BBC World"
+    ]
+  },
+  "bizpacreview.com": {
+    "domain": "bizpacreview.com",
+    "name": "BizPac Review",
+    "bias": "right",
+    "biasScore": 1.6,
+    "factuality": "mixed",
+    "ownershipType": "independent",
+    "owner": "BPR Media",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "BizPac Review"
+    ]
+  },
+  "bleepingcomputer.com": {
+    "domain": "bleepingcomputer.com",
+    "name": "BleepingComputer",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "very-high",
+    "ownershipType": "independent",
+    "owner": "BleepingComputer",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "BleepingComputer"
+    ]
+  },
+  "bloomberg.com": {
+    "domain": "bloomberg.com",
+    "name": "Bloomberg",
+    "bias": "center",
+    "biasScore": -0.2,
+    "factuality": "very-high",
+    "ownershipType": "billionaire",
+    "owner": "Michael Bloomberg",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "Bloomberg",
+      "Bloomberg News"
+    ]
   },
   "bostonglobe.com": {
     "domain": "bostonglobe.com",
@@ -705,55 +245,774 @@
     "owner": "John W. Henry",
     "country": "US",
     "paywall": true,
-    "aliases": ["Boston Globe"]
+    "aliases": [
+      "Boston Globe"
+    ]
   },
-  "nature.com": {
-    "domain": "nature.com",
-    "name": "Nature",
-    "bias": "center",
-    "biasScore": 0.0,
-    "factuality": "very-high",
-    "ownershipType": "conglomerate",
-    "owner": "Springer Nature",
-    "country": "GB",
-    "paywall": true,
-    "aliases": ["Nature"]
-  },
-  "scientificamerican.com": {
-    "domain": "scientificamerican.com",
-    "name": "Scientific American",
-    "bias": "lean-left",
-    "biasScore": -0.5,
-    "factuality": "very-high",
-    "ownershipType": "conglomerate",
-    "owner": "Springer Nature",
-    "country": "US",
-    "paywall": true,
-    "aliases": ["Scientific American"]
-  },
-  "statnews.com": {
-    "domain": "statnews.com",
-    "name": "STAT",
-    "bias": "center",
-    "biasScore": 0.0,
-    "factuality": "very-high",
+  "breitbart.com": {
+    "domain": "breitbart.com",
+    "name": "Breitbart",
+    "bias": "right",
+    "biasScore": 1.9,
+    "factuality": "low",
     "ownershipType": "independent",
-    "owner": "Boston Globe Media Partners",
+    "owner": "Breitbart News Network, LLC",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Breitbart",
+      "Breitbart News"
+    ]
+  },
+  "businessinsider.com": {
+    "domain": "businessinsider.com",
+    "name": "Business Insider",
+    "bias": "lean-left",
+    "biasScore": -0.8,
+    "factuality": "mostly-factual",
+    "ownershipType": "conglomerate",
+    "owner": "Axel Springer SE",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Business Insider",
+      "Insider"
+    ]
+  },
+  "cbc.ca": {
+    "domain": "cbc.ca",
+    "name": "CBC",
+    "bias": "center",
+    "biasScore": -0.2,
+    "factuality": "very-high",
+    "ownershipType": "public",
+    "owner": "Canadian Crown Corporation",
+    "country": "CA",
+    "paywall": false,
+    "aliases": [
+      "CBC",
+      "CBC News"
+    ]
+  },
+  "cbsnews.com": {
+    "domain": "cbsnews.com",
+    "name": "CBS News",
+    "bias": "lean-left",
+    "biasScore": -0.6,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Paramount Global",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "CBS News",
+      "CBS"
+    ]
+  },
+  "cgtn.com": {
+    "domain": "cgtn.com",
+    "name": "CGTN",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "low",
+    "ownershipType": "state",
+    "owner": "China Media Group",
+    "country": "CN",
+    "paywall": false,
+    "aliases": [
+      "CGTN"
+    ]
+  },
+  "chicagotribune.com": {
+    "domain": "chicagotribune.com",
+    "name": "Chicago Tribune",
+    "bias": "lean-right",
+    "biasScore": 0.4,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Tribune Publishing",
     "country": "US",
     "paywall": true,
-    "aliases": ["STAT"]
+    "aliases": [
+      "Chicago Tribune"
+    ]
+  },
+  "city-journal.org": {
+    "domain": "city-journal.org",
+    "name": "City Journal",
+    "bias": "right",
+    "biasScore": 1.2,
+    "factuality": "high",
+    "ownershipType": "nonprofit",
+    "owner": "Manhattan Institute",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "City Journal"
+    ]
+  },
+  "cnbc.com": {
+    "domain": "cnbc.com",
+    "name": "CNBC",
+    "bias": "center",
+    "biasScore": 0.1,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Comcast (NBCUniversal)",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "CNBC"
+    ]
+  },
+  "cnet.com": {
+    "domain": "cnet.com",
+    "name": "CNET",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Ziff Davis",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "CNET"
+    ]
+  },
+  "cnn.com": {
+    "domain": "cnn.com",
+    "name": "CNN",
+    "bias": "lean-left",
+    "biasScore": -0.9,
+    "factuality": "mostly-factual",
+    "ownershipType": "conglomerate",
+    "owner": "Warner Bros. Discovery",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "CNN",
+      "CNN News"
+    ]
   },
   "coindesk.com": {
     "domain": "coindesk.com",
     "name": "CoinDesk",
     "bias": "center",
-    "biasScore": 0.0,
+    "biasScore": 0,
     "factuality": "high",
     "ownershipType": "conglomerate",
     "owner": "Bullish",
     "country": "US",
     "paywall": false,
-    "aliases": ["CoinDesk"]
+    "aliases": [
+      "CoinDesk"
+    ]
+  },
+  "commentary.org": {
+    "domain": "commentary.org",
+    "name": "Commentary Magazine",
+    "bias": "lean-right",
+    "biasScore": 1,
+    "factuality": "high",
+    "ownershipType": "nonprofit",
+    "owner": "Commentary Inc.",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "Commentary"
+    ]
+  },
+  "commondreams.org": {
+    "domain": "commondreams.org",
+    "name": "Common Dreams",
+    "bias": "left",
+    "biasScore": -1.8,
+    "factuality": "mixed",
+    "ownershipType": "nonprofit",
+    "owner": "Common Dreams (Reader-Funded Nonprofit)",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Common Dreams"
+    ]
+  },
+  "csmonitor.com": {
+    "domain": "csmonitor.com",
+    "name": "Christian Science Monitor",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "very-high",
+    "ownershipType": "nonprofit",
+    "owner": "First Church of Christ, Scientist",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "CSM",
+      "Christian Science Monitor"
+    ]
+  },
+  "cybernews.com": {
+    "domain": "cybernews.com",
+    "name": "Cybernews",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "high",
+    "ownershipType": "independent",
+    "owner": "Cybernews",
+    "country": "LT",
+    "paywall": false,
+    "aliases": [
+      "Cybernews"
+    ]
+  },
+  "dailycaller.com": {
+    "domain": "dailycaller.com",
+    "name": "Daily Caller",
+    "bias": "right",
+    "biasScore": 1.7,
+    "factuality": "mixed",
+    "ownershipType": "independent",
+    "owner": "Neil Patel & Tucker Carlson",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Daily Caller"
+    ]
+  },
+  "dailymail.co.uk": {
+    "domain": "dailymail.co.uk",
+    "name": "Daily Mail",
+    "bias": "right",
+    "biasScore": 1.4,
+    "factuality": "low",
+    "ownershipType": "conglomerate",
+    "owner": "DMGT (Rothermere family)",
+    "country": "GB",
+    "paywall": false,
+    "aliases": [
+      "Daily Mail",
+      "Mail Online"
+    ]
+  },
+  "dailywire.com": {
+    "domain": "dailywire.com",
+    "name": "Daily Wire",
+    "bias": "right",
+    "biasScore": 1.8,
+    "factuality": "mixed",
+    "ownershipType": "independent",
+    "owner": "Bentkey Ventures",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Daily Wire",
+      "The Daily Wire"
+    ]
+  },
+  "dallasnews.com": {
+    "domain": "dallasnews.com",
+    "name": "The Dallas Morning News",
+    "bias": "center",
+    "biasScore": 0.1,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "DallasNews Corporation",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "Dallas Morning News"
+    ]
+  },
+  "deadline.com": {
+    "domain": "deadline.com",
+    "name": "Deadline",
+    "bias": "center",
+    "biasScore": -0.1,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Penske Media Corporation",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Deadline"
+    ]
+  },
+  "democracynow.org": {
+    "domain": "democracynow.org",
+    "name": "Democracy Now!",
+    "bias": "left",
+    "biasScore": -1.8,
+    "factuality": "high",
+    "ownershipType": "nonprofit",
+    "owner": "Democracy Now Productions",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Democracy Now!"
+    ]
+  },
+  "democratandchronicle.com": {
+    "domain": "democratandchronicle.com",
+    "name": "Democrat and Chronicle",
+    "bias": "center",
+    "biasScore": -0.2,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Gannett",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "Democrat and Chronicle"
+    ]
+  },
+  "dw.com": {
+    "domain": "dw.com",
+    "name": "DW",
+    "bias": "center",
+    "biasScore": -0.1,
+    "factuality": "very-high",
+    "ownershipType": "public",
+    "owner": "German Federal Government",
+    "country": "DE",
+    "paywall": false,
+    "aliases": [
+      "DW",
+      "Deutsche Welle"
+    ]
+  },
+  "economist.com": {
+    "domain": "economist.com",
+    "name": "The Economist",
+    "bias": "lean-left",
+    "biasScore": -0.5,
+    "factuality": "very-high",
+    "ownershipType": "conglomerate",
+    "owner": "Economist Group (Pearson / Exor)",
+    "country": "GB",
+    "paywall": true,
+    "aliases": [
+      "The Economist",
+      "Economist"
+    ]
+  },
+  "engadget.com": {
+    "domain": "engadget.com",
+    "name": "Engadget",
+    "bias": "center",
+    "biasScore": -0.2,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Yahoo / Apollo Global",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Engadget"
+    ]
+  },
+  "espn.com": {
+    "domain": "espn.com",
+    "name": "ESPN",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "The Walt Disney Company",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "ESPN"
+    ]
+  },
+  "euronews.com": {
+    "domain": "euronews.com",
+    "name": "Euronews",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Alpac Capital",
+    "country": "EU",
+    "paywall": false,
+    "aliases": [
+      "Euronews"
+    ]
+  },
+  "europeanspaceflight.com": {
+    "domain": "europeanspaceflight.com",
+    "name": "European Spaceflight",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "high",
+    "ownershipType": "independent",
+    "owner": "European Spaceflight",
+    "country": "EU",
+    "paywall": false,
+    "aliases": [
+      "European Spaceflight"
+    ]
+  },
+  "fool.com": {
+    "domain": "fool.com",
+    "name": "The Motley Fool",
+    "bias": "center",
+    "biasScore": 0.1,
+    "factuality": "mostly-factual",
+    "ownershipType": "independent",
+    "owner": "The Motley Fool Holdings",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Motley Fool",
+      "The Motley Fool"
+    ]
+  },
+  "forbes.com": {
+    "domain": "forbes.com",
+    "name": "Forbes",
+    "bias": "lean-right",
+    "biasScore": 0.5,
+    "factuality": "mostly-factual",
+    "ownershipType": "conglomerate",
+    "owner": "Integrated Whale Media Investments",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Forbes"
+    ]
+  },
+  "fortune.com": {
+    "domain": "fortune.com",
+    "name": "Fortune",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "high",
+    "ownershipType": "billionaire",
+    "owner": "Chatchaval Jiaravanon",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Fortune"
+    ]
+  },
+  "foxbusiness.com": {
+    "domain": "foxbusiness.com",
+    "name": "Fox Business",
+    "bias": "lean-right",
+    "biasScore": 0.9,
+    "factuality": "mostly-factual",
+    "ownershipType": "conglomerate",
+    "owner": "Fox Corporation (Murdoch family)",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Fox Business"
+    ]
+  },
+  "foxnews.com": {
+    "domain": "foxnews.com",
+    "name": "Fox News",
+    "bias": "right",
+    "biasScore": 1.7,
+    "factuality": "mixed",
+    "ownershipType": "conglomerate",
+    "owner": "Fox Corporation (Murdoch family)",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Fox News",
+      "Fox",
+      "FOX News"
+    ]
+  },
+  "france24.com": {
+    "domain": "france24.com",
+    "name": "France 24",
+    "bias": "center",
+    "biasScore": -0.1,
+    "factuality": "high",
+    "ownershipType": "public",
+    "owner": "France Médias Monde",
+    "country": "FR",
+    "paywall": false,
+    "aliases": [
+      "France 24"
+    ]
+  },
+  "freebeacon.com": {
+    "domain": "freebeacon.com",
+    "name": "Washington Free Beacon",
+    "bias": "right",
+    "biasScore": 1.5,
+    "factuality": "mostly-factual",
+    "ownershipType": "billionaire",
+    "owner": "Center for American Freedom (Paul Singer)",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Free Beacon",
+      "Washington Free Beacon"
+    ]
+  },
+  "ft.com": {
+    "domain": "ft.com",
+    "name": "Financial Times",
+    "bias": "center",
+    "biasScore": -0.1,
+    "factuality": "very-high",
+    "ownershipType": "conglomerate",
+    "owner": "Nikkei Inc.",
+    "country": "GB",
+    "paywall": true,
+    "aliases": [
+      "Financial Times",
+      "FT"
+    ]
+  },
+  "globalnews.ca": {
+    "domain": "globalnews.ca",
+    "name": "Global News",
+    "bias": "center",
+    "biasScore": -0.1,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Corus Entertainment",
+    "country": "CA",
+    "paywall": false,
+    "aliases": [
+      "Global News"
+    ]
+  },
+  "globaltimes.cn": {
+    "domain": "globaltimes.cn",
+    "name": "Global Times",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "low",
+    "ownershipType": "state",
+    "owner": "People's Daily (CCP)",
+    "country": "CN",
+    "paywall": false,
+    "aliases": [
+      "Global Times"
+    ]
+  },
+  "haaretz.com": {
+    "domain": "haaretz.com",
+    "name": "Haaretz",
+    "bias": "lean-left",
+    "biasScore": -0.9,
+    "factuality": "high",
+    "ownershipType": "independent",
+    "owner": "Schocken Family & Partners",
+    "country": "IL",
+    "paywall": true,
+    "aliases": [
+      "Haaretz"
+    ]
+  },
+  "handelsblatt.com": {
+    "domain": "handelsblatt.com",
+    "name": "Handelsblatt",
+    "bias": "center",
+    "biasScore": 0.1,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "DvH Medien",
+    "country": "DE",
+    "paywall": true,
+    "aliases": [
+      "Handelsblatt"
+    ]
+  },
+  "hollywoodreporter.com": {
+    "domain": "hollywoodreporter.com",
+    "name": "The Hollywood Reporter",
+    "bias": "center",
+    "biasScore": -0.1,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Penske Media Corporation",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Hollywood Reporter",
+      "The Hollywood Reporter"
+    ]
+  },
+  "hotair.com": {
+    "domain": "hotair.com",
+    "name": "Hot Air",
+    "bias": "right",
+    "biasScore": 1.5,
+    "factuality": "mixed",
+    "ownershipType": "conglomerate",
+    "owner": "Salem Media Group",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Hot Air"
+    ]
+  },
+  "houstonchronicle.com": {
+    "domain": "houstonchronicle.com",
+    "name": "Houston Chronicle",
+    "bias": "center",
+    "biasScore": -0.2,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Hearst Communications",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "Houston Chronicle"
+    ]
+  },
+  "huffpost.com": {
+    "domain": "huffpost.com",
+    "name": "HuffPost",
+    "bias": "left",
+    "biasScore": -1.4,
+    "factuality": "mostly-factual",
+    "ownershipType": "conglomerate",
+    "owner": "BuzzFeed Inc.",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "HuffPost",
+      "Huffington Post"
+    ]
+  },
+  "independent.co.uk": {
+    "domain": "independent.co.uk",
+    "name": "The Independent",
+    "bias": "lean-left",
+    "biasScore": -0.9,
+    "factuality": "mostly-factual",
+    "ownershipType": "billionaire",
+    "owner": "Evgeny Lebedev & Sultan Abuljadayel",
+    "country": "GB",
+    "paywall": false,
+    "aliases": [
+      "The Independent",
+      "Independent"
+    ]
+  },
+  "insider.com": {
+    "domain": "insider.com",
+    "name": "Insider",
+    "bias": "lean-left",
+    "biasScore": -0.5,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Axel Springer SE",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "Insider",
+      "Business Insider"
+    ]
+  },
+  "investopedia.com": {
+    "domain": "investopedia.com",
+    "name": "Investopedia",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "very-high",
+    "ownershipType": "conglomerate",
+    "owner": "Dotdash Meredith (IAC)",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Investopedia"
+    ]
+  },
+  "jacobin.com": {
+    "domain": "jacobin.com",
+    "name": "Jacobin",
+    "bias": "left",
+    "biasScore": -1.9,
+    "factuality": "mostly-factual",
+    "ownershipType": "nonprofit",
+    "owner": "Foundation for the Study of Independent Social Ideas",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Jacobin"
+    ]
+  },
+  "japantimes.co.jp": {
+    "domain": "japantimes.co.jp",
+    "name": "The Japan Times",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "News2u Holdings",
+    "country": "JP",
+    "paywall": true,
+    "aliases": [
+      "Japan Times",
+      "The Japan Times"
+    ]
+  },
+  "justthenews.com": {
+    "domain": "justthenews.com",
+    "name": "Just The News",
+    "bias": "lean-right",
+    "biasScore": 1.1,
+    "factuality": "mostly-factual",
+    "ownershipType": "independent",
+    "owner": "John Solomon",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Just The News",
+      "Just the News"
+    ]
+  },
+  "kyivindependent.com": {
+    "domain": "kyivindependent.com",
+    "name": "The Kyiv Independent",
+    "bias": "lean-left",
+    "biasScore": -0.4,
+    "factuality": "high",
+    "ownershipType": "independent",
+    "owner": "Kyiv Independent LLC",
+    "country": "UA",
+    "paywall": false,
+    "aliases": [
+      "Kyiv Independent",
+      "The Kyiv Independent"
+    ]
+  },
+  "latimes.com": {
+    "domain": "latimes.com",
+    "name": "Los Angeles Times",
+    "bias": "lean-left",
+    "biasScore": -0.8,
+    "factuality": "high",
+    "ownershipType": "billionaire",
+    "owner": "Patrick Soon-Shiong",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "Los Angeles Times",
+      "LA Times"
+    ]
+  },
+  "lemonde.fr": {
+    "domain": "lemonde.fr",
+    "name": "Le Monde",
+    "bias": "lean-left",
+    "biasScore": -0.6,
+    "factuality": "high",
+    "ownershipType": "independent",
+    "owner": "Le Monde Group (Xavier Niel / Madison Cox)",
+    "country": "FR",
+    "paywall": true,
+    "aliases": [
+      "Le Monde"
+    ]
   },
   "marketwatch.com": {
     "domain": "marketwatch.com",
@@ -765,18 +1024,1392 @@
     "owner": "Dow Jones & Company",
     "country": "US",
     "paywall": false,
-    "aliases": ["MarketWatch"]
+    "aliases": [
+      "MarketWatch"
+    ]
   },
-  "yahoo.com": {
-    "domain": "yahoo.com",
-    "name": "Yahoo Finance",
+  "mentalfloss.com": {
+    "domain": "mentalfloss.com",
+    "name": "Mental Floss",
     "bias": "center",
-    "biasScore": 0.0,
+    "biasScore": 0,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Minute Media",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Mental Floss"
+    ]
+  },
+  "miamiherald.com": {
+    "domain": "miamiherald.com",
+    "name": "Miami Herald",
+    "bias": "lean-left",
+    "biasScore": -0.5,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "McClatchy (Chatham Asset Management)",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "Miami Herald"
+    ]
+  },
+  "motherjones.com": {
+    "domain": "motherjones.com",
+    "name": "Mother Jones",
+    "bias": "left",
+    "biasScore": -1.6,
+    "factuality": "high",
+    "ownershipType": "nonprofit",
+    "owner": "Foundation for National Progress",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Mother Jones"
+    ]
+  },
+  "msnbc.com": {
+    "domain": "msnbc.com",
+    "name": "MSNBC",
+    "bias": "left",
+    "biasScore": -1.6,
+    "factuality": "mixed",
+    "ownershipType": "conglomerate",
+    "owner": "Comcast (NBCUniversal)",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "MSNBC"
+    ]
+  },
+  "nasa.gov": {
+    "domain": "nasa.gov",
+    "name": "NASA",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "very-high",
+    "ownershipType": "public",
+    "owner": "U.S. Federal Government (NASA)",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "NASA"
+    ]
+  },
+  "nasaspaceflight.com": {
+    "domain": "nasaspaceflight.com",
+    "name": "NASASpaceFlight",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "very-high",
+    "ownershipType": "independent",
+    "owner": "NASASpaceFlight LLC",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "NASASpaceFlight"
+    ]
+  },
+  "nationalinterest.org": {
+    "domain": "nationalinterest.org",
+    "name": "The National Interest",
+    "bias": "lean-right",
+    "biasScore": 0.6,
+    "factuality": "high",
+    "ownershipType": "nonprofit",
+    "owner": "Center for the National Interest",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "National Interest",
+      "The National Interest"
+    ]
+  },
+  "nationalreview.com": {
+    "domain": "nationalreview.com",
+    "name": "National Review",
+    "bias": "right",
+    "biasScore": 1.4,
+    "factuality": "high",
+    "ownershipType": "independent",
+    "owner": "National Review Inc.",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "National Review"
+    ]
+  },
+  "nature.com": {
+    "domain": "nature.com",
+    "name": "Nature",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "very-high",
+    "ownershipType": "conglomerate",
+    "owner": "Springer Nature",
+    "country": "GB",
+    "paywall": true,
+    "aliases": [
+      "Nature"
+    ]
+  },
+  "nbcnews.com": {
+    "domain": "nbcnews.com",
+    "name": "NBC News",
+    "bias": "lean-left",
+    "biasScore": -0.7,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Comcast (NBCUniversal)",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "NBC News",
+      "NBC"
+    ]
+  },
+  "newsmax.com": {
+    "domain": "newsmax.com",
+    "name": "Newsmax",
+    "bias": "right",
+    "biasScore": 1.8,
+    "factuality": "mixed",
+    "ownershipType": "independent",
+    "owner": "Newsmax Media",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Newsmax"
+    ]
+  },
+  "newsweek.com": {
+    "domain": "newsweek.com",
+    "name": "Newsweek",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "mostly-factual",
+    "ownershipType": "independent",
+    "owner": "IBT Media",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Newsweek"
+    ]
+  },
+  "newyorker.com": {
+    "domain": "newyorker.com",
+    "name": "The New Yorker",
+    "bias": "lean-left",
+    "biasScore": -1.1,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Advance Publications (Condé Nast)",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "New Yorker",
+      "The New Yorker"
+    ]
+  },
+  "nikkei.com": {
+    "domain": "nikkei.com",
+    "name": "Nikkei Asia",
+    "bias": "center",
+    "biasScore": 0.1,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Nikkei Inc.",
+    "country": "JP",
+    "paywall": true,
+    "aliases": [
+      "Nikkei",
+      "Nikkei Asia"
+    ]
+  },
+  "npr.org": {
+    "domain": "npr.org",
+    "name": "NPR",
+    "bias": "lean-left",
+    "biasScore": -0.8,
+    "factuality": "high",
+    "ownershipType": "public",
+    "owner": "National Public Radio Inc. (Public)",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "NPR"
+    ]
+  },
+  "nypost.com": {
+    "domain": "nypost.com",
+    "name": "New York Post",
+    "bias": "right",
+    "biasScore": 1.6,
+    "factuality": "mixed",
+    "ownershipType": "conglomerate",
+    "owner": "News Corp",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "New York Post",
+      "NY Post",
+      "Nypost"
+    ]
+  },
+  "nytimes.com": {
+    "domain": "nytimes.com",
+    "name": "The New York Times",
+    "bias": "lean-left",
+    "biasScore": -0.8,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "The New York Times Company (Public)",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "New York Times",
+      "NYT",
+      "The New York Times"
+    ]
+  },
+  "oann.com": {
+    "domain": "oann.com",
+    "name": "One America News",
+    "bias": "right",
+    "biasScore": 2,
+    "factuality": "low",
+    "ownershipType": "billionaire",
+    "owner": "Herring Networks",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "OAN",
+      "OANN",
+      "One America News"
+    ]
+  },
+  "oregonlive.com": {
+    "domain": "oregonlive.com",
+    "name": "The Oregonian",
+    "bias": "lean-left",
+    "biasScore": -0.4,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Advance Publications",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "OregonLive",
+      "OregonLive.com",
+      "The Oregonian"
+    ]
+  },
+  "pbs.org": {
+    "domain": "pbs.org",
+    "name": "PBS NewsHour",
+    "bias": "lean-left",
+    "biasScore": -0.4,
+    "factuality": "very-high",
+    "ownershipType": "public",
+    "owner": "Public Broadcasting Service / WETA",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "PBS",
+      "PBS News",
+      "PBS NewsHour"
+    ]
+  },
+  "phys.org": {
+    "domain": "phys.org",
+    "name": "Phys.org",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "very-high",
+    "ownershipType": "independent",
+    "owner": "Science X Network",
+    "country": "GB",
+    "paywall": false,
+    "aliases": [
+      "Phys.org"
+    ]
+  },
+  "pjmedia.com": {
+    "domain": "pjmedia.com",
+    "name": "PJ Media",
+    "bias": "right",
+    "biasScore": 1.7,
+    "factuality": "mixed",
+    "ownershipType": "conglomerate",
+    "owner": "Salem Media Group",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "PJ Media"
+    ]
+  },
+  "politico.com": {
+    "domain": "politico.com",
+    "name": "Politico",
+    "bias": "lean-left",
+    "biasScore": -0.6,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Axel Springer SE",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Politico",
+      "Politico News"
+    ]
+  },
+  "politico.eu": {
+    "domain": "politico.eu",
+    "name": "POLITICO Europe",
+    "bias": "center",
+    "biasScore": -0.2,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Axel Springer SE",
+    "country": "EU",
+    "paywall": false,
+    "aliases": [
+      "POLITICO Europe"
+    ]
+  },
+  "propublica.org": {
+    "domain": "propublica.org",
+    "name": "ProPublica",
+    "bias": "lean-left",
+    "biasScore": -1,
+    "factuality": "very-high",
+    "ownershipType": "nonprofit",
+    "owner": "ProPublica Inc.",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "ProPublica"
+    ]
+  },
+  "puck.news": {
+    "domain": "puck.news",
+    "name": "Puck",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "high",
+    "ownershipType": "independent",
+    "owner": "Puck News",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "Puck"
+    ]
+  },
+  "rawstory.com": {
+    "domain": "rawstory.com",
+    "name": "Raw Story",
+    "bias": "left",
+    "biasScore": -1.6,
+    "factuality": "mixed",
+    "ownershipType": "independent",
+    "owner": "Raw Story Media Inc.",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Raw Story"
+    ]
+  },
+  "realclearpolitics.com": {
+    "domain": "realclearpolitics.com",
+    "name": "RealClearPolitics",
+    "bias": "lean-right",
+    "biasScore": 0.5,
+    "factuality": "mostly-factual",
+    "ownershipType": "independent",
+    "owner": "RealClearHoldings",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "RealClearPolitics",
+      "RCP"
+    ]
+  },
+  "realsimple.com": {
+    "domain": "realsimple.com",
+    "name": "Real Simple",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Dotdash Meredith (IAC)",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Real Simple"
+    ]
+  },
+  "reason.com": {
+    "domain": "reason.com",
+    "name": "Reason",
+    "bias": "lean-right",
+    "biasScore": 0.8,
+    "factuality": "high",
+    "ownershipType": "nonprofit",
+    "owner": "Reason Foundation",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Reason"
+    ]
+  },
+  "redstate.com": {
+    "domain": "redstate.com",
+    "name": "RedState",
+    "bias": "right",
+    "biasScore": 1.7,
+    "factuality": "mixed",
+    "ownershipType": "conglomerate",
+    "owner": "Salem Media Group",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "RedState"
+    ]
+  },
+  "restofworld.org": {
+    "domain": "restofworld.org",
+    "name": "Rest of World",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "high",
+    "ownershipType": "nonprofit",
+    "owner": "Rest of World (Nonprofit)",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Rest of World"
+    ]
+  },
+  "reuters.com": {
+    "domain": "reuters.com",
+    "name": "Reuters",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "very-high",
+    "ownershipType": "conglomerate",
+    "owner": "Thomson Reuters Corporation",
+    "country": "GB",
+    "paywall": false,
+    "aliases": [
+      "Reuters",
+      "Reuters News"
+    ]
+  },
+  "rferl.org": {
+    "domain": "rferl.org",
+    "name": "Radio Free Europe/Radio Liberty",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "high",
+    "ownershipType": "public",
+    "owner": "U.S. Agency for Global Media",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "RFE/RL",
+      "Radio Free Europe"
+    ]
+  },
+  "rt.com": {
+    "domain": "rt.com",
+    "name": "RT",
+    "bias": "right",
+    "biasScore": 1.5,
+    "factuality": "low",
+    "ownershipType": "state",
+    "owner": "Government of Russia (TV-Novosti)",
+    "country": "RU",
+    "paywall": false,
+    "aliases": [
+      "RT",
+      "Russia Today"
+    ]
+  },
+  "salon.com": {
+    "domain": "salon.com",
+    "name": "Salon",
+    "bias": "left",
+    "biasScore": -1.5,
+    "factuality": "mostly-factual",
+    "ownershipType": "independent",
+    "owner": "Salon Media Group",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Salon"
+    ]
+  },
+  "sciencedaily.com": {
+    "domain": "sciencedaily.com",
+    "name": "ScienceDaily",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "very-high",
+    "ownershipType": "independent",
+    "owner": "ScienceDaily LLC",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "ScienceDaily"
+    ]
+  },
+  "scientificamerican.com": {
+    "domain": "scientificamerican.com",
+    "name": "Scientific American",
+    "bias": "lean-left",
+    "biasScore": -0.5,
+    "factuality": "very-high",
+    "ownershipType": "conglomerate",
+    "owner": "Springer Nature",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "Scientific American"
+    ]
+  },
+  "scmp.com": {
+    "domain": "scmp.com",
+    "name": "South China Morning Post",
+    "bias": "center",
+    "biasScore": 0.1,
+    "factuality": "mostly-factual",
+    "ownershipType": "conglomerate",
+    "owner": "Alibaba Group",
+    "country": "HK",
+    "paywall": true,
+    "aliases": [
+      "SCMP",
+      "South China Morning Post"
+    ]
+  },
+  "seattletimes.com": {
+    "domain": "seattletimes.com",
+    "name": "The Seattle Times",
+    "bias": "lean-left",
+    "biasScore": -0.6,
+    "factuality": "high",
+    "ownershipType": "independent",
+    "owner": "Blethen Family (Seattle Times Co.)",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "Seattle Times",
+      "The Seattle Times"
+    ]
+  },
+  "semafor.com": {
+    "domain": "semafor.com",
+    "name": "Semafor",
+    "bias": "center",
+    "biasScore": -0.1,
+    "factuality": "high",
+    "ownershipType": "independent",
+    "owner": "Justin B. Smith & Ben Smith",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Semafor"
+    ]
+  },
+  "sfchronicle.com": {
+    "domain": "sfchronicle.com",
+    "name": "San Francisco Chronicle",
+    "bias": "lean-left",
+    "biasScore": -0.7,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Hearst Communications",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "SF Chronicle",
+      "San Francisco Chronicle"
+    ]
+  },
+  "sky.com": {
+    "domain": "sky.com",
+    "name": "Sky News",
+    "bias": "center",
+    "biasScore": 0.1,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Comcast (Sky Group)",
+    "country": "GB",
+    "paywall": false,
+    "aliases": [
+      "Sky News",
+      "Sky"
+    ]
+  },
+  "skynews.com": {
+    "domain": "skynews.com",
+    "name": "Sky News",
+    "bias": "center",
+    "biasScore": 0.1,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Comcast (Sky Group)",
+    "country": "GB",
+    "paywall": false,
+    "aliases": [
+      "Sky News",
+      "Sky",
+      "news.sky.com",
+      "sky.com"
+    ]
+  },
+  "slate.com": {
+    "domain": "slate.com",
+    "name": "Slate",
+    "bias": "left",
+    "biasScore": -1.3,
+    "factuality": "mostly-factual",
+    "ownershipType": "conglomerate",
+    "owner": "Graham Holdings Company",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Slate"
+    ]
+  },
+  "smh.com.au": {
+    "domain": "smh.com.au",
+    "name": "Sydney Morning Herald",
+    "bias": "center",
+    "biasScore": -0.1,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Nine Entertainment",
+    "country": "AU",
+    "paywall": true,
+    "aliases": [
+      "SMH",
+      "Sydney Morning Herald"
+    ]
+  },
+  "space.com": {
+    "domain": "space.com",
+    "name": "Space.com",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "very-high",
+    "ownershipType": "conglomerate",
+    "owner": "Future plc",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Space.com"
+    ]
+  },
+  "spacenews.com": {
+    "domain": "spacenews.com",
+    "name": "SpaceNews",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "very-high",
+    "ownershipType": "independent",
+    "owner": "Pocket Ventures",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "SpaceNews"
+    ]
+  },
+  "spectator.org": {
+    "domain": "spectator.org",
+    "name": "The American Spectator",
+    "bias": "right",
+    "biasScore": 1.6,
+    "factuality": "mixed",
+    "ownershipType": "nonprofit",
+    "owner": "American Spectator Foundation",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "American Spectator"
+    ]
+  },
+  "spiegel.de": {
+    "domain": "spiegel.de",
+    "name": "Der Spiegel",
+    "bias": "lean-left",
+    "biasScore": -0.6,
+    "factuality": "high",
+    "ownershipType": "independent",
+    "owner": "Spiegel-Verlag (Employee Trust & Bertelsmann)",
+    "country": "DE",
+    "paywall": true,
+    "aliases": [
+      "Der Spiegel",
+      "Spiegel"
+    ]
+  },
+  "startribune.com": {
+    "domain": "startribune.com",
+    "name": "Minnesota Star Tribune",
+    "bias": "lean-left",
+    "biasScore": -0.5,
+    "factuality": "high",
+    "ownershipType": "billionaire",
+    "owner": "Glen Taylor",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "Star Tribune",
+      "Minnesota Star Tribune"
+    ]
+  },
+  "statnews.com": {
+    "domain": "statnews.com",
+    "name": "STAT",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "very-high",
+    "ownershipType": "independent",
+    "owner": "Boston Globe Media Partners",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "STAT"
+    ]
+  },
+  "stlpr.org": {
+    "domain": "stlpr.org",
+    "name": "St. Louis Public Radio",
+    "bias": "lean-left",
+    "biasScore": -0.3,
+    "factuality": "high",
+    "ownershipType": "public",
+    "owner": "University of Missouri-St. Louis (NPR)",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "STLPR"
+    ]
+  },
+  "straitstimes.com": {
+    "domain": "straitstimes.com",
+    "name": "The Straits Times",
+    "bias": "center",
+    "biasScore": 0.2,
+    "factuality": "high",
+    "ownershipType": "state",
+    "owner": "SPH Media Trust",
+    "country": "SG",
+    "paywall": true,
+    "aliases": [
+      "Straits Times",
+      "The Straits Times"
+    ]
+  },
+  "tass.com": {
+    "domain": "tass.com",
+    "name": "TASS",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "low",
+    "ownershipType": "state",
+    "owner": "Government of Russia",
+    "country": "RU",
+    "paywall": false,
+    "aliases": [
+      "TASS"
+    ]
+  },
+  "techcrunch.com": {
+    "domain": "techcrunch.com",
+    "name": "TechCrunch",
+    "bias": "center",
+    "biasScore": -0.2,
     "factuality": "high",
     "ownershipType": "conglomerate",
     "owner": "Apollo Global Management",
     "country": "US",
     "paywall": false,
-    "aliases": ["Yahoo Finance", "Yahoo! Finance", "Yahoo"]
+    "aliases": [
+      "TechCrunch"
+    ]
+  },
+  "telegraph.co.uk": {
+    "domain": "telegraph.co.uk",
+    "name": "The Telegraph",
+    "bias": "lean-right",
+    "biasScore": 0.9,
+    "factuality": "mostly-factual",
+    "ownershipType": "conglomerate",
+    "owner": "Telegraph Media Group",
+    "country": "GB",
+    "paywall": true,
+    "aliases": [
+      "Telegraph",
+      "The Telegraph"
+    ]
+  },
+  "teslarati.com": {
+    "domain": "teslarati.com",
+    "name": "Teslarati",
+    "bias": "center",
+    "biasScore": 0.1,
+    "factuality": "mostly-factual",
+    "ownershipType": "independent",
+    "owner": "Teslarati",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Teslarati"
+    ]
+  },
+  "theamericanconservative.com": {
+    "domain": "theamericanconservative.com",
+    "name": "The American Conservative",
+    "bias": "lean-right",
+    "biasScore": 0.9,
+    "factuality": "high",
+    "ownershipType": "nonprofit",
+    "owner": "American Ideas Institute",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "American Conservative"
+    ]
+  },
+  "theatlantic.com": {
+    "domain": "theatlantic.com",
+    "name": "The Atlantic",
+    "bias": "lean-left",
+    "biasScore": -0.9,
+    "factuality": "high",
+    "ownershipType": "billionaire",
+    "owner": "Laurene Powell Jobs (Emerson Collective)",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "The Atlantic",
+      "Atlantic"
+    ]
+  },
+  "theblaze.com": {
+    "domain": "theblaze.com",
+    "name": "TheBlaze",
+    "bias": "right",
+    "biasScore": 1.7,
+    "factuality": "mixed",
+    "ownershipType": "independent",
+    "owner": "Blaze Media",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "TheBlaze",
+      "Blaze Media"
+    ]
+  },
+  "theconversation.com": {
+    "domain": "theconversation.com",
+    "name": "The Conversation",
+    "bias": "lean-left",
+    "biasScore": -0.4,
+    "factuality": "very-high",
+    "ownershipType": "nonprofit",
+    "owner": "The Conversation Media Group (Academic Nonprofit)",
+    "country": "AU",
+    "paywall": false,
+    "aliases": [
+      "The Conversation"
+    ]
+  },
+  "thedailybeast.com": {
+    "domain": "thedailybeast.com",
+    "name": "The Daily Beast",
+    "bias": "left",
+    "biasScore": -1.4,
+    "factuality": "mixed",
+    "ownershipType": "conglomerate",
+    "owner": "IAC / InterActiveCorp",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "Daily Beast",
+      "The Daily Beast"
+    ]
+  },
+  "thedispatch.com": {
+    "domain": "thedispatch.com",
+    "name": "The Dispatch",
+    "bias": "lean-right",
+    "biasScore": 0.7,
+    "factuality": "high",
+    "ownershipType": "independent",
+    "owner": "The Dispatch (Jonah Goldberg & Stephen Hayes)",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "The Dispatch",
+      "Dispatch"
+    ]
+  },
+  "theepochtimes.com": {
+    "domain": "theepochtimes.com",
+    "name": "The Epoch Times",
+    "bias": "right",
+    "biasScore": 1.7,
+    "factuality": "low",
+    "ownershipType": "nonprofit",
+    "owner": "Epoch Media Group",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "Epoch Times",
+      "The Epoch Times"
+    ]
+  },
+  "thefederalist.com": {
+    "domain": "thefederalist.com",
+    "name": "The Federalist",
+    "bias": "right",
+    "biasScore": 1.8,
+    "factuality": "mixed",
+    "ownershipType": "independent",
+    "owner": "FDRLST Media",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "The Federalist",
+      "Federalist"
+    ]
+  },
+  "thegatewaypundit.com": {
+    "domain": "thegatewaypundit.com",
+    "name": "The Gateway Pundit",
+    "bias": "right",
+    "biasScore": 2,
+    "factuality": "low",
+    "ownershipType": "independent",
+    "owner": "Jim Hoft",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Gateway Pundit"
+    ]
+  },
+  "theglobeandmail.com": {
+    "domain": "theglobeandmail.com",
+    "name": "The Globe and Mail",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "high",
+    "ownershipType": "billionaire",
+    "owner": "The Woodbridge Company (Thomson Family)",
+    "country": "CA",
+    "paywall": true,
+    "aliases": [
+      "Globe and Mail",
+      "The Globe and Mail"
+    ]
+  },
+  "theguardian.com": {
+    "domain": "theguardian.com",
+    "name": "The Guardian",
+    "bias": "left",
+    "biasScore": -1.5,
+    "factuality": "high",
+    "ownershipType": "nonprofit",
+    "owner": "Scott Trust Limited",
+    "country": "GB",
+    "paywall": false,
+    "aliases": [
+      "Guardian",
+      "The Guardian",
+      "Guardian World"
+    ]
+  },
+  "thehill.com": {
+    "domain": "thehill.com",
+    "name": "The Hill",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Nexstar Media Group",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "The Hill",
+      "Hill"
+    ]
+  },
+  "theintercept.com": {
+    "domain": "theintercept.com",
+    "name": "The Intercept",
+    "bias": "left",
+    "biasScore": -1.5,
+    "factuality": "high",
+    "ownershipType": "nonprofit",
+    "owner": "First Look Media",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "The Intercept"
+    ]
+  },
+  "theregister.com": {
+    "domain": "theregister.com",
+    "name": "The Register",
+    "bias": "center",
+    "biasScore": 0.1,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Situation Publishing",
+    "country": "GB",
+    "paywall": false,
+    "aliases": [
+      "The Register"
+    ]
+  },
+  "thestreet.com": {
+    "domain": "thestreet.com",
+    "name": "TheStreet",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "mostly-factual",
+    "ownershipType": "conglomerate",
+    "owner": "The Arena Group",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "TheStreet"
+    ]
+  },
+  "theverge.com": {
+    "domain": "theverge.com",
+    "name": "The Verge",
+    "bias": "lean-left",
+    "biasScore": -0.6,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Vox Media",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "The Verge",
+      "Verge"
+    ]
+  },
+  "time.com": {
+    "domain": "time.com",
+    "name": "Time",
+    "bias": "lean-left",
+    "biasScore": -0.7,
+    "factuality": "high",
+    "ownershipType": "billionaire",
+    "owner": "Marc Benioff",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "Time",
+      "TIME"
+    ]
+  },
+  "timesofisrael.com": {
+    "domain": "timesofisrael.com",
+    "name": "The Times of Israel",
+    "bias": "center",
+    "biasScore": 0.1,
+    "factuality": "high",
+    "ownershipType": "independent",
+    "owner": "David Horovitz & Seth Klarman",
+    "country": "IL",
+    "paywall": false,
+    "aliases": [
+      "Times of Israel",
+      "The Times of Israel"
+    ]
+  },
+  "townhall.com": {
+    "domain": "townhall.com",
+    "name": "Townhall",
+    "bias": "right",
+    "biasScore": 1.7,
+    "factuality": "mixed",
+    "ownershipType": "conglomerate",
+    "owner": "Salem Media Group",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Townhall"
+    ]
+  },
+  "usatoday.com": {
+    "domain": "usatoday.com",
+    "name": "USA Today",
+    "bias": "lean-left",
+    "biasScore": -0.6,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Gannett",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "USA Today"
+    ]
+  },
+  "variety.com": {
+    "domain": "variety.com",
+    "name": "Variety",
+    "bias": "center",
+    "biasScore": -0.2,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Penske Media Corporation",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Variety"
+    ]
+  },
+  "viewfromthewing.com": {
+    "domain": "viewfromthewing.com",
+    "name": "View from the Wing",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "mostly-factual",
+    "ownershipType": "independent",
+    "owner": "Gary Leff",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "View from the Wing"
+    ]
+  },
+  "visualcapitalist.com": {
+    "domain": "visualcapitalist.com",
+    "name": "Visual Capitalist",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "high",
+    "ownershipType": "independent",
+    "owner": "Visual Capitalist",
+    "country": "CA",
+    "paywall": false,
+    "aliases": [
+      "Visual Capitalist"
+    ]
+  },
+  "vox.com": {
+    "domain": "vox.com",
+    "name": "Vox",
+    "bias": "left",
+    "biasScore": -1.4,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Vox Media",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Vox"
+    ]
+  },
+  "washingtonexaminer.com": {
+    "domain": "washingtonexaminer.com",
+    "name": "Washington Examiner",
+    "bias": "right",
+    "biasScore": 1.3,
+    "factuality": "mostly-factual",
+    "ownershipType": "conglomerate",
+    "owner": "MediaDC (Anschutz Corporation)",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Washington Examiner"
+    ]
+  },
+  "washingtonpost.com": {
+    "domain": "washingtonpost.com",
+    "name": "The Washington Post",
+    "bias": "lean-left",
+    "biasScore": -0.8,
+    "factuality": "high",
+    "ownershipType": "billionaire",
+    "owner": "Jeff Bezos",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "Washington Post",
+      "The Washington Post",
+      "WaPo"
+    ]
+  },
+  "washingtontimes.com": {
+    "domain": "washingtontimes.com",
+    "name": "Washington Times",
+    "bias": "right",
+    "biasScore": 1.3,
+    "factuality": "mixed",
+    "ownershipType": "conglomerate",
+    "owner": "News World Communications (Unification Church)",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Washington Times"
+    ]
+  },
+  "wccftech.com": {
+    "domain": "wccftech.com",
+    "name": "Wccftech",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "mostly-factual",
+    "ownershipType": "independent",
+    "owner": "Wccftech",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Wccftech"
+    ]
+  },
+  "westernjournal.com": {
+    "domain": "westernjournal.com",
+    "name": "The Western Journal",
+    "bias": "right",
+    "biasScore": 1.8,
+    "factuality": "low",
+    "ownershipType": "independent",
+    "owner": "Liftable Media",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Western Journal"
+    ]
+  },
+  "wired.com": {
+    "domain": "wired.com",
+    "name": "Wired",
+    "bias": "lean-left",
+    "biasScore": -0.8,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Condé Nast",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "Wired"
+    ]
+  },
+  "wlky.com": {
+    "domain": "wlky.com",
+    "name": "WLKY",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Hearst Television",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "WLKY"
+    ]
+  },
+  "wsj.com": {
+    "domain": "wsj.com",
+    "name": "The Wall Street Journal",
+    "bias": "lean-right",
+    "biasScore": 0.7,
+    "factuality": "very-high",
+    "ownershipType": "conglomerate",
+    "owner": "News Corp (Rupert Murdoch)",
+    "country": "US",
+    "paywall": true,
+    "aliases": [
+      "WSJ",
+      "Wall Street Journal",
+      "The Wall Street Journal"
+    ]
+  },
+  "xinhuanet.com": {
+    "domain": "xinhuanet.com",
+    "name": "Xinhua",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "low",
+    "ownershipType": "state",
+    "owner": "Government of China",
+    "country": "CN",
+    "paywall": false,
+    "aliases": [
+      "Xinhua"
+    ]
+  },
+  "yahoo.com": {
+    "domain": "yahoo.com",
+    "name": "Yahoo Finance",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Apollo Global Management",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "Yahoo Finance",
+      "Yahoo! Finance",
+      "Yahoo"
+    ]
+  },
+  "zdnet.com": {
+    "domain": "zdnet.com",
+    "name": "ZDNET",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Ziff Davis",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "ZDNET",
+      "ZDNet"
+    ]
+  },
+  "zerohedge.com": {
+    "domain": "zerohedge.com",
+    "name": "ZeroHedge",
+    "bias": "right",
+    "biasScore": 1.6,
+    "factuality": "low",
+    "ownershipType": "independent",
+    "owner": "ABC Media Ltd.",
+    "country": "BG",
+    "paywall": false,
+    "aliases": [
+      "ZeroHedge",
+      "Zero Hedge"
+    ]
+  },
+  "abcnews.com": {
+    "domain": "abcnews.com",
+    "name": "ABC News",
+    "bias": "lean-left",
+    "biasScore": -0.6,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "The Walt Disney Company",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "ABC News",
+      "ABC",
+      "abcnews.com"
+    ]
   }
 }

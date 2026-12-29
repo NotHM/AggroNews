@@ -14,9 +14,19 @@ export const StoryCard: React.FC<StoryCardProps> = ({
   onSelectStory,
 }) => {
   const [imageError, setImageError] = useState(false);
-  const { headline, summary, imageUrl, category, uniqueOutletCount, latestPublishedAt, bias, blindspot, articles } = cluster;
+  const {
+    headline,
+    summary,
+    imageUrl,
+    category,
+    uniqueOutletCount,
+    latestPublishedAt,
+    bias,
+    blindspot,
+    articles,
+    analysisSummary,
+  } = cluster;
 
-  // Format relative time
   const formatTimeAgo = (isoStr: string) => {
     try {
       const diffMs = Date.now() - new Date(isoStr).getTime();
@@ -31,9 +41,7 @@ export const StoryCard: React.FC<StoryCardProps> = ({
     }
   };
 
-  // Get unique outlet names / source tags (up to 4)
-  const outletTags = Array.from(new Set(articles.map(a => a.sourceName || a.outlet?.name))).slice(0, 4);
-
+  const outletTags = Array.from(new Set(articles.map(a => a.outlet?.name || a.sourceName))).slice(0, 4);
   const cardClassName = `story-card ${variant === 'hero' ? 'hero-layout' : 'standard-layout'}`;
 
   return (
@@ -41,13 +49,25 @@ export const StoryCard: React.FC<StoryCardProps> = ({
       <article className={cardClassName} onClick={() => onSelectStory(cluster)}>
         <div className="story-card-content">
           <div className="story-header-row">
-            <span className="category-tag">{category}</span>
+            <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', flexWrap: 'wrap' }}>
+              <span className="category-tag">{category}</span>
+              {analysisSummary && (
+                <span className="meta-chip" title="AggroBias v1.0 average headline objectivity (0–100)">
+                  Obj {analysisSummary.avgObjectivity}
+                </span>
+              )}
+              {analysisSummary && analysisSummary.avgSensationalism >= 32 && (
+                <span className="meta-chip spin-high" title="Elevated loaded or hyperbolic phrasing detected">
+                  High Spin
+                </span>
+              )}
+            </div>
             {blindspot && <span className="blindspot-badge">{blindspot.label}</span>}
           </div>
 
           <h3 className="story-headline">{headline}</h3>
 
-          <p className="story-summary">{summary}</p>
+          {summary && <p className="story-summary">{summary}</p>}
 
           <BiasBar bias={bias} blindspot={blindspot} mode="compact" showLabels={true} />
 
