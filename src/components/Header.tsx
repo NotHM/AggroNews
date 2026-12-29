@@ -1,0 +1,97 @@
+import React from 'react';
+import { StoryCluster } from '../types';
+
+interface HeaderProps {
+  currentRoute: string;
+  onNavigate: (route: string) => void;
+  searchQuery: string;
+  onSearchChange: (q: string) => void;
+  onOpenSettings: () => void;
+  clusters: StoryCluster[];
+}
+
+export const Header: React.FC<HeaderProps> = ({
+  currentRoute,
+  onNavigate,
+  searchQuery,
+  onSearchChange,
+  onOpenSettings,
+  clusters,
+}) => {
+  const blindspotCount = clusters.filter(c => c.blindspot !== null).length;
+  const formattedDate = new Date().toLocaleDateString('en-US', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+
+  return (
+    <header className="masthead">
+      <div className="masthead-top">
+        <div>
+          <a href="#/" className="masthead-brand" onClick={(e) => { e.preventDefault(); onNavigate('#/'); }}>
+            AggroNews
+          </a>
+          <div className="masthead-tagline">Every side. Zero backend.</div>
+        </div>
+        <div className="masthead-meta">
+          <span>{formattedDate}</span>
+        </div>
+      </div>
+
+      <div className="masthead-nav">
+        <ul className="nav-links">
+          <li>
+            <a
+              href="#/"
+              className={`nav-link ${currentRoute === '#/' || currentRoute.startsWith('#/story') ? 'active' : ''}`}
+              onClick={(e) => { e.preventDefault(); onNavigate('#/'); }}
+            >
+              Top Stories
+            </a>
+          </li>
+          <li>
+            <a
+              href="#/blindspot"
+              className={`nav-link ${currentRoute === '#/blindspot' ? 'active' : ''}`}
+              onClick={(e) => { e.preventDefault(); onNavigate('#/blindspot'); }}
+            >
+              Blindspot
+              {blindspotCount > 0 && <span className="badge-live-count">{blindspotCount}</span>}
+            </a>
+          </li>
+          <li>
+            <a
+              href="#/my-bias"
+              className={`nav-link ${currentRoute === '#/my-bias' ? 'active' : ''}`}
+              onClick={(e) => { e.preventDefault(); onNavigate('#/my-bias'); }}
+            >
+              My Bias
+            </a>
+          </li>
+        </ul>
+
+        <div className="masthead-actions">
+          <input
+            id="search-stories"
+            type="text"
+            className="search-input"
+            placeholder="Search stories & topics..."
+            value={searchQuery}
+            onChange={(e) => onSearchChange(e.target.value)}
+            aria-label="Search stories and topics"
+          />
+          <button
+            id="open-settings-btn"
+            className="btn"
+            onClick={onOpenSettings}
+            title="Sources, API Keys & Directory"
+          >
+            Sources & Settings
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+};
