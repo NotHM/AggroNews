@@ -44,6 +44,8 @@ export const StoryCompareDialog: React.FC<StoryCompareDialogProps> = ({
 
   const {
     headline,
+    summary,
+    summaryParagraphs,
     category,
     uniqueOutletCount,
     bias,
@@ -54,6 +56,13 @@ export const StoryCompareDialog: React.FC<StoryCompareDialogProps> = ({
     articles,
     analysisSummary,
   } = cluster;
+
+  const briefingParagraphs =
+    summaryParagraphs && summaryParagraphs.length > 0
+      ? summaryParagraphs
+      : summary
+        ? summary.split(/\n{2,}/).filter(Boolean)
+        : [];
 
   const leftArticles = articles.filter(a => {
     const b = getEffectiveBias(a);
@@ -98,6 +107,19 @@ export const StoryCompareDialog: React.FC<StoryCompareDialogProps> = ({
       </div>
 
       <div className="dialog-body">
+        {briefingParagraphs.length > 0 && (
+          <div className="briefing-box">
+            <div className="summary-label">STORY BRIEFING</div>
+            <div className="story-summary-block">
+              {briefingParagraphs.map((para, idx) => (
+                <p key={idx} className="story-summary-para">
+                  {para}
+                </p>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Bias, Tone, Factuality & Ownership Summary */}
         <div className="compare-summary-grid">
           <div>

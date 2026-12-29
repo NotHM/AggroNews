@@ -198,7 +198,8 @@ const STOP_WORDS = new Set([
   'its', 'their', 'our', 'your', 'his', 'her', 'they', 'them', 'we', 'you', 'he', 'she',
   'says', 'said', 'new', 'after', 'over', 'out', 'up', 'down', 'off', 'through',
   'who', 'what', 'where', 'when', 'why', 'how', 'all', 'any', 'both', 'each', 'few',
-  'more', 'most', 'other', 'some', 'such', 'only', 'own', 'same', 'too', 'very', 'just'
+  'more', 'most', 'other', 'some', 'such', 'only', 'own', 'same', 'too', 'very', 'just',
+  'tells', 'told', 'warns', 'warned', 'claims', 'claimed', 'blames', 'blamed', 'shows', 'showed', 'gets', 'calls', 'called',
 ]);
 
 export function computeFramingComparison(articles: EnrichedArticle[]): FramingComparison {

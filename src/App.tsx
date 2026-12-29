@@ -22,6 +22,7 @@ import {
 import { recordArticleRead } from './lib/readingHistory';
 
 import { Header } from './components/Header';
+import { NewsAudioBar } from './components/NewsAudioBar';
 import { StoryCard } from './components/StoryCard';
 import { BlindspotFeed } from './components/BlindspotFeed';
 import { BiasAlgoLab } from './components/BiasAlgoLab';
@@ -307,6 +308,14 @@ export function App() {
         onSearchChange={setSearchQuery}
         onOpenSettings={() => setSettingsOpen(true)}
         clusters={clusters}
+      />
+
+      <NewsAudioBar
+        clusters={sortedClusters.length > 0 ? sortedClusters : clusters}
+        onSelectStoryById={(clusterId) => {
+          const found = clusters.find(c => c.id === clusterId);
+          if (found) handleSelectStory(found);
+        }}
       />
 
       {/* Status Bar */}

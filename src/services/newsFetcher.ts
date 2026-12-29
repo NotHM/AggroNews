@@ -46,6 +46,18 @@ export function stripHtmlToText(html: string): string {
   return text.replace(/<[^>]*>/g, ' ').replace(/\s+([.,!?;:%])/g, '$1').replace(/\s+/g, ' ').trim();
 }
 
+export function cleanFeedSummaryText(htmlOrText: string): string {
+  const plain = stripHtmlToText(htmlOrText);
+  if (!plain) return '';
+  return plain
+    .replace(/The post [\s\S]*? appeared first on [\s\S]*$/i, '')
+    .replace(/\b(?:Continue reading|Read more|Click here to read more|View full article)\b[\s\S]*$/i, '')
+    .replace(/\[(?:…|\.\.\.|more|\+)\]\s*$/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 1500);
+}
+
 export function parseRssXmlBrowser(
   xmlText: string,
   category: ArticleCategory,
@@ -77,7 +89,7 @@ export function parseRssXmlBrowser(
     };
 
     const title = getTag('title');
-    const description = getTag('description') || getTag('summary') || getTag('content:encoded') || getTag('content');
+    const description = cleanFeedSummaryText(getTag('description') || getTag('summary') || getTag('content:encoded') || getTag('content'));
     const link = getTag('link');
     const pubDate = getTag('pubDate') || getTag('published') || getTag('updated') || getTag('dc:date');
 
@@ -111,7 +123,7 @@ export function parseRssXmlBrowser(
     results.push({
       id: `${feedSource}-${domain}-${idx}-${cleanUrl.slice(-16).replace(/[^a-zA-Z0-9]/g, '')}`,
       title,
-      description: description.slice(0, 320),
+      description,
       url: cleanUrl,
       sourceName,
       domain,
@@ -403,7 +415,7 @@ export async function fetchLiveArticles(options?: {
             allArticles.push({
               id: `rss-${domain}-${rssCount}`,
               title: stripHtmlToText(item.title || ''),
-              description: stripHtmlToText(item.description || item.content || '').slice(0, 320),
+              description: cleanFeedSummaryText(item.description || item.content || ''),
               url: cleanUrl,
               sourceName: feed.name,
               domain,
@@ -444,7 +456,7 @@ export async function fetchLiveArticles(options?: {
           allArticles.push({
             id: `snapi-${item.id}`,
             title: stripHtmlToText(item.title || ''),
-            description: stripHtmlToText(item.summary || '').slice(0, 320),
+            description: cleanFeedSummaryText(item.summary || ''),
             url: cleanUrl,
             sourceName: item.news_site || domain,
             domain,

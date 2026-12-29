@@ -530,14 +530,172 @@ h1, h2, h3, .font-serif {
   color: var(--text-primary);
 }
 
-.story-summary {
-  font-size: 0.9rem;
+.story-summary,
+.story-summary-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
-  line-height: 1.45;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  line-height: 1.56;
+}
+
+.story-summary-para {
+  margin: 0;
+}
+
+.briefing-box {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+}
+
+/* 1-Hour ONNX News Audio Catch-Up Bar */
+.news-audio-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.audio-play-btn {
+  background: var(--text-primary);
+  color: var(--bg);
+  border: 1px solid var(--text-primary);
+  border-radius: 6px;
+  padding: 0.55rem 1.05rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 158px;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.audio-play-btn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.audio-play-btn.is-playing {
+  background: var(--c-left);
+  border-color: var(--c-left);
+  color: #ffffff;
+}
+
+.audio-play-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.audio-play-glyph {
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.catchup-panel {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.catchup-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.catchup-title strong {
+  color: var(--text-primary);
+}
+
+.catchup-played-label {
+  font-size: 0.72rem;
+  color: var(--c-left);
+  font-weight: 600;
+}
+
+.audio-error-text {
+  color: var(--c-right);
+}
+
+.catchup-progress-track {
+  position: relative;
+  height: 10px;
+  width: 100%;
+  border-radius: 9999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
   overflow: hidden;
+  cursor: pointer;
+}
+
+.catchup-progress-generated {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--border);
+  border-right: 1px solid var(--text-muted);
+  transition: width 0.25s ease;
+}
+
+.catchup-progress-played {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--c-left);
+  transition: width 0.2s linear;
+}
+
+.catchup-story-line {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.catchup-story-tag {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--bg);
+  background: var(--text-primary);
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.catchup-story-link {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0;
+}
+
+.catchup-story-link:hover {
+  text-decoration: underline;
 }
 
 .story-footer {
@@ -600,8 +758,14 @@ h1, h2, h3, .font-serif {
 /* Grid Layouts */
 .stories-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
   gap: 1.25rem;
+}
+
+@media (max-width: 500px) {
+  .stories-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .hero-slot {

@@ -123,6 +123,7 @@ export interface StoryCluster {
   id: string;
   headline: string;
   summary: string;
+  summaryParagraphs?: string[];
   imageUrl?: string;
   category: ArticleCategory;
   latestPublishedAt: string;
@@ -136,6 +137,42 @@ export interface StoryCluster {
   keywords: string[];
   rankScore: number;
   analysisSummary?: ClusterAnalysisSummary;
+}
+
+export type TtsPlayerStatus =
+  | 'idle'
+  | 'loading-model'
+  | 'generating'
+  | 'playing'
+  | 'paused'
+  | 'buffering'
+  | 'error';
+
+export interface BroadcastSegment {
+  id: string;
+  clusterId: string;
+  storyHeadline: string;
+  storyIndex: number;
+  chunkIndex: number;
+  text: string;
+  estimatedDurationSec: number;
+}
+
+export interface CatchUpPlayerSnapshot {
+  status: TtsPlayerStatus;
+  modelLoadPct: number;
+  targetSeconds: number;
+  generatedSeconds: number;
+  playedSeconds: number;
+  realTimeFactor: number;
+  audioSecPerMin: number;
+  etaSecondsToFullHour: number | null;
+  chunksGenerated: number;
+  chunksTotal: number;
+  isGeneratingBackground: boolean;
+  currentStoryId: string | null;
+  currentStoryHeadline: string | null;
+  errorMessage?: string;
 }
 
 export interface SourceStatus {

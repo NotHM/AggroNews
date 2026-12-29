@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "modelId": "onnx-community/Kokoro-82M-v1.0-ONNX",
+  "dtype": "q8",
+  "voice": "af_heart",
+  "sampleRate": 24000,
+  "onnxFile": "onnx/model_quantized.onnx",
+  "totalBytes": 92361116,
+  "shards": [
+    {
+      "file": "model_quantized.onnx.part0",
+      "bytes": 24117248
+    },
+    {
+      "file": "model_quantized.onnx.part1",
+      "bytes": 24117248
+    },
+    {
+      "file": "model_quantized.onnx.part2",
+      "bytes": 24117248
+    },
+    {
+      "file": "model_quantized.onnx.part3",
+      "bytes": 20009372
+    }
+  ]
+}

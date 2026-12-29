@@ -24,6 +24,7 @@ import {
   DEFAULT_ALGO_WEIGHTS,
   SparseVector,
 } from './biasAnalyzer';
+import { buildStorySummaryParagraphs } from './storySummarizer';
 
 export function normalizeHeadline(title: string): string {
   if (!title) return '';
@@ -310,7 +311,6 @@ export function analyzeAndClusterCorpus(
 
     const representative = selectNeutralRepresentative(group);
     const headline = representative.title;
-    const summary = representative.description || group.find(a => a.description)?.description || '';
     const imageUrl = group.find(a => a.imageUrl)?.imageUrl;
 
     const catCounts = new Map<string, number>();
@@ -344,6 +344,16 @@ export function analyzeAndClusterCorpus(
       algoRatedCount: algoRatedOutlets,
     };
 
+    const summaryParagraphs = buildStorySummaryParagraphs({
+      group,
+      representative,
+      bias,
+      blindspot,
+      framing,
+      analysisSummary,
+    });
+    const summary = summaryParagraphs.join('\n\n');
+
     const keywordCounts = new Map<string, number>();
     for (const art of group) {
       const tokens = `${art.title} ${art.description}`.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/);
@@ -370,6 +380,7 @@ export function analyzeAndClusterCorpus(
       id: clusterId,
       headline,
       summary,
+      summaryParagraphs,
       imageUrl,
       category,
       latestPublishedAt,

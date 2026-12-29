@@ -143,6 +143,35 @@ function extractDomain(urlStr, sourceName, fallbackDomain) {
   }
 }
 
+function cleanFeedSummaryText(text) {
+  if (!text) return '';
+  return text
+    .replace(/The post [\s\S]*? appeared first on [\s\S]*$/i, '')
+    .replace(/\b(?:Continue reading|Read more|Click here to read more|View full article)\b[\s\S]*$/i, '')
+    .replace(/\[(?:…|\.\.\.|more|\+)\]\s*$/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 1500);
+}
+
+function parseGoogleNewsDescription(rawDesc) {
+  if (!rawDesc) return '';
+  const items = [];
+  const liRe = /<li[^>]*>\s*<a[^>]*>([\s\S]*?)<\/a>(?:[\s\S]*?<font[^>]*>([\s\S]*?)<\/font>)?/gi;
+  let m;
+  while ((m = liRe.exec(rawDesc)) !== null && items.length < 4) {
+    const h = decodeEntities(m[1]).replace(/\s+[-–—]\s+[^-–—]{2,40}$/, '').trim();
+    const src = m[2] ? decodeEntities(m[2]).trim() : '';
+    if (h && h.length > 12) {
+      items.push(src ? `${h} (${src})` : h);
+    }
+  }
+  if (items.length >= 2) {
+    return `Related reporting includes: ${items.join('; ')}.`.slice(0, 1500);
+  }
+  return '';
+}
+
 function parseRssXml(xmlText, feed) {
   const articles = [];
   // Matches <item>, <item rdf:about="...">, <entry>, <entry ...>
@@ -151,10 +180,15 @@ function parseRssXml(xmlText, feed) {
   while ((match = itemRegex.exec(xmlText)) !== null) {
     const block = match[1];
 
-    const getTag = (tag) => {
+    const getRawTag = (tag) => {
       const re = new RegExp(`<(?:${tag})(?:\\s+[^>]*)?>([\\s\\S]*?)<\\/(?:${tag})>`, 'i');
       const m = block.match(re);
-      if (m) return decodeEntities(m[1]);
+      return m ? m[1] : '';
+    };
+
+    const getTag = (tag) => {
+      const raw = getRawTag(tag);
+      if (raw) return decodeEntities(raw);
       if (tag === 'link') {
         const attrRe = /<link[^>]*href=["']([^"']+)["'][^>]*>/i;
         const am = block.match(attrRe);
@@ -164,7 +198,8 @@ function parseRssXml(xmlText, feed) {
     };
 
     let title = getTag('title');
-    let description = getTag('description') || getTag('summary') || getTag('content:encoded') || getTag('content');
+    const rawDesc = getRawTag('description') || getRawTag('summary') || getRawTag('content:encoded') || getRawTag('content');
+    let description = cleanFeedSummaryText(decodeEntities(rawDesc));
     let link = getTag('link');
     const pubDate = getTag('pubDate') || getTag('published') || getTag('updated') || getTag('dc:date');
 
@@ -191,8 +226,10 @@ function parseRssXml(xmlText, feed) {
           }
         }
       }
-      // Google News descriptions are HTML link lists; keep clean if redundant
-      if (/^https?:\/\//i.test(description) || description.length < 15 || description.includes(title)) {
+      const gnewsContext = parseGoogleNewsDescription(rawDesc.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1'));
+      if (gnewsContext) {
+        description = gnewsContext;
+      } else if (/^https?:\/\//i.test(description) || description.length < 25 || description.includes(title)) {
         description = '';
       }
     }
@@ -222,7 +259,7 @@ function parseRssXml(xmlText, feed) {
     articles.push({
       id: Buffer.from(`${finalDomain}:${link}`).toString('base64url').slice(0, 32),
       title,
-      description: description ? description.slice(0, 340) : '',
+      description,
       url: link,
       sourceName,
       domain: finalDomain,
@@ -344,7 +381,7 @@ async function main() {
       const sciItems = (json.results || []).map(it => ({
         id: `snapi-${it.id}`,
         title: decodeEntities(it.title || ''),
-        description: decodeEntities(it.summary || '').slice(0, 320),
+        description: cleanFeedSummaryText(decodeEntities(it.summary || '')),
         url: it.url,
         sourceName: it.news_site || 'Spaceflight News',
         domain: normalizeDomain(it.url),

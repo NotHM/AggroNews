@@ -17,6 +17,7 @@ export const StoryCard: React.FC<StoryCardProps> = ({
   const {
     headline,
     summary,
+    summaryParagraphs,
     imageUrl,
     category,
     uniqueOutletCount,
@@ -26,6 +27,13 @@ export const StoryCard: React.FC<StoryCardProps> = ({
     articles,
     analysisSummary,
   } = cluster;
+
+  const paragraphs =
+    summaryParagraphs && summaryParagraphs.length > 0
+      ? summaryParagraphs
+      : summary
+        ? summary.split(/\n{2,}/).filter(Boolean)
+        : [];
 
   const formatTimeAgo = (isoStr: string) => {
     try {
@@ -67,7 +75,15 @@ export const StoryCard: React.FC<StoryCardProps> = ({
 
           <h3 className="story-headline">{headline}</h3>
 
-          {summary && <p className="story-summary">{summary}</p>}
+          {paragraphs.length > 0 && (
+            <div className="story-summary-block">
+              {paragraphs.map((para, idx) => (
+                <p key={idx} className="story-summary-para">
+                  {para}
+                </p>
+              ))}
+            </div>
+          )}
 
           <BiasBar bias={bias} blindspot={blindspot} mode="compact" showLabels={true} />
 
