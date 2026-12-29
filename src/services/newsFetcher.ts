@@ -7,6 +7,7 @@ import {
   getPurgeEpoch,
 } from '../lib/ephemeralIdb';
 import { normalizeDomain, extractDomainFromIconUrl } from './outletRegistry';
+import { fetchCustomFeed, loadCustomFeeds, saveCustomFeeds } from './customFeeds';
 
 const CACHE_KEY = 'aggronews:feed_cache_v2';
 const BYOK_KEY = 'aggronews:byok';
@@ -659,7 +660,88 @@ export async function fetchLiveArticles(options?: {
     })());
   }
 
-  await Promise.allSettled([oksurfTask, directCorsTask, rss2jsonTask, spaceflightTask, hnTask, ...extraTasks]);
+  const customFeedsTask = (async () => {
+    const customFeeds = loadCustomFeeds().filter((f) => f.enabled);
+    if (customFeeds.length === 0) return;
+
+    notify({
+      id: 'custom-rss',
+      label: `Custom RSS (${customFeeds.length} feeds)`,
+      tier: 'custom',
+      status: 'loading',
+      count: 0,
+    });
+
+    const updatedFeeds = loadCustomFeeds();
+    let customCount = 0;
+    let okFeeds = 0;
+
+    await Promise.allSettled(
+      customFeeds.map(async (feed) => {
+        const targetIdx = updatedFeeds.findIndex((f) => f.id === feed.id);
+        try {
+          const result = await fetchCustomFeed(feed);
+          allArticles.push(...result.articles);
+          customCount += result.articles.length;
+          okFeeds += 1;
+          if (targetIdx !== -1) {
+            updatedFeeds[targetIdx] = {
+              ...updatedFeeds[targetIdx],
+              title: updatedFeeds[targetIdx].title || result.detectedTitle,
+              lastFetchedAt: new Date().toISOString(),
+              lastItemCount: result.articles.length,
+              lastTransport: result.transport,
+              lastError: undefined,
+            };
+          }
+          notify({
+            id: `custom:${feed.id}`,
+            label: feed.title || result.detectedTitle || feed.domain,
+            tier: 'custom',
+            status: 'ok',
+            count: result.articles.length,
+            message: `${result.transport} · ${result.format}`,
+            updatedAt: new Date().toISOString(),
+          });
+        } catch (err: any) {
+          const message = err?.message || 'Fetch failed';
+          if (targetIdx !== -1) {
+            updatedFeeds[targetIdx] = {
+              ...updatedFeeds[targetIdx],
+              lastFetchedAt: new Date().toISOString(),
+              lastItemCount: 0,
+              lastError: message,
+            };
+          }
+          notify({
+            id: `custom:${feed.id}`,
+            label: feed.title || feed.domain,
+            tier: 'custom',
+            status: 'degraded',
+            count: 0,
+            message,
+            updatedAt: new Date().toISOString(),
+          });
+        }
+      })
+    );
+
+    if (getPurgeEpoch() === startEpoch) {
+      saveCustomFeeds(updatedFeeds);
+    }
+
+    notify({
+      id: 'custom-rss',
+      label: `Custom RSS (${customFeeds.length} feeds)`,
+      tier: 'custom',
+      status: customCount > 0 ? 'ok' : 'degraded',
+      count: customCount,
+      message: `${okFeeds}/${customFeeds.length} custom feeds reachable`,
+      updatedAt: new Date().toISOString(),
+    });
+  })();
+
+  await Promise.allSettled([oksurfTask, directCorsTask, rss2jsonTask, spaceflightTask, hnTask, customFeedsTask, ...extraTasks]);
 
   const seenUrls = new Set<string>();
   const seenTitleDomain = new Set<string>();

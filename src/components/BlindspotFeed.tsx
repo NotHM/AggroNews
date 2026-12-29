@@ -4,11 +4,15 @@ import { StoryCard } from './StoryCard';
 
 interface BlindspotFeedProps {
   clusters: StoryCluster[];
+  highlightTerms?: string[];
+  searchQuery?: string;
   onSelectStory: (cluster: StoryCluster) => void;
 }
 
 export const BlindspotFeed: React.FC<BlindspotFeedProps> = ({
   clusters,
+  highlightTerms,
+  searchQuery,
   onSelectStory,
 }) => {
   const [includeEmerging, setIncludeEmerging] = useState(true);
@@ -38,9 +42,16 @@ export const BlindspotFeed: React.FC<BlindspotFeedProps> = ({
           <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
             Stories heavily covered by one side of the political spectrum while being largely ignored or underreported by the opposite side.
           </p>
+          {searchQuery && searchQuery.trim() && (
+            <div style={{ marginTop: '0.45rem', fontSize: '0.78rem', fontFamily: 'var(--font-mono)', color: 'var(--text-primary)' }}>
+              Filtered by search: &ldquo;{searchQuery.trim()}&rdquo; ({leftBlindspots.length + rightBlindspots.length} blindspot stories)
+            </div>
+          )}
         </div>
-        <label className="checkbox-label">
+        <label className="checkbox-label" htmlFor="blindspot-include-emerging">
           <input
+            id="blindspot-include-emerging"
+            name="blindspot-include-emerging"
             type="checkbox"
             checked={includeEmerging}
             onChange={(e) => setIncludeEmerging(e.target.checked)}
@@ -53,7 +64,7 @@ export const BlindspotFeed: React.FC<BlindspotFeedProps> = ({
         <div className="blindspot-column">
           <div className="blindspot-column-header">
             <h3 className="blindspot-column-title">Blindspot for the Left</h3>
-            <div className="blindspot-column-desc">Stories covered significantly by Right & Lean-Right media, underreported by Left media.</div>
+            <div className="blindspot-column-desc">Stories covered significantly by Right &amp; Lean-Right media, underreported by Left media.</div>
           </div>
           {leftBlindspots.length === 0 ? (
             <div className="empty-state" style={{ padding: '2rem 1rem' }}>
@@ -62,7 +73,13 @@ export const BlindspotFeed: React.FC<BlindspotFeedProps> = ({
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               {leftBlindspots.map(cluster => (
-                <StoryCard key={cluster.id} cluster={cluster} variant="compact" onSelectStory={onSelectStory} />
+                <StoryCard
+                  key={cluster.id}
+                  cluster={cluster}
+                  variant="compact"
+                  highlightTerms={highlightTerms}
+                  onSelectStory={onSelectStory}
+                />
               ))}
             </div>
           )}
@@ -71,7 +88,7 @@ export const BlindspotFeed: React.FC<BlindspotFeedProps> = ({
         <div className="blindspot-column">
           <div className="blindspot-column-header">
             <h3 className="blindspot-column-title">Blindspot for the Right</h3>
-            <div className="blindspot-column-desc">Stories covered significantly by Left & Lean-Left media, underreported by Right media.</div>
+            <div className="blindspot-column-desc">Stories covered significantly by Left &amp; Lean-Left media, underreported by Right media.</div>
           </div>
           {rightBlindspots.length === 0 ? (
             <div className="empty-state" style={{ padding: '2rem 1rem' }}>
@@ -80,7 +97,13 @@ export const BlindspotFeed: React.FC<BlindspotFeedProps> = ({
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               {rightBlindspots.map(cluster => (
-                <StoryCard key={cluster.id} cluster={cluster} variant="compact" onSelectStory={onSelectStory} />
+                <StoryCard
+                  key={cluster.id}
+                  cluster={cluster}
+                  variant="compact"
+                  highlightTerms={highlightTerms}
+                  onSelectStory={onSelectStory}
+                />
               ))}
             </div>
           )}

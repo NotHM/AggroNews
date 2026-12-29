@@ -4,6 +4,8 @@ import { p2pVotes } from './p2pVotes';
 import { newsAudioPlayer } from './newsAudioPlayer';
 import { terminateClusterWorker } from '../workers/clusterClient';
 import { clearReadingHistory } from '../lib/readingHistory';
+import { clearCustomFeeds } from './customFeeds';
+import { clearRelayConfig, nostrRelayPool } from './nostrRelayPool';
 
 const DEFAULT_TITLE = 'AggroNews — Multi-Perspective News & Media Bias Intelligence';
 const FALLBACK_IDB_NAMES = [
@@ -294,9 +296,16 @@ export async function purgeAllClientData(): Promise<PurgeReport> {
     if (terminateClusterWorker()) workersTerminated += 1;
   } catch {}
 
-  // 3. Clear reading history (including in-memory fallback)
+  // 3. Clear reading history, custom RSS feeds, and relay config (including in-memory fallbacks)
   try {
     clearReadingHistory();
+  } catch {}
+  try {
+    clearCustomFeeds();
+  } catch {}
+  try {
+    clearRelayConfig();
+    nostrRelayPool.disconnectAll();
   } catch {}
 
   // 4. Clear localStorage, sessionStorage & reset color-scheme meta

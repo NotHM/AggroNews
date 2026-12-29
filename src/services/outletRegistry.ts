@@ -208,5 +208,93 @@ export function resolveOutlet(
     owner: 'Unknown',
     country: 'INTL',
     paywall: false,
+    accessTier: 'free',
   };
 }
+
+export function mergeRegistryWithOverrides(
+  base: Record<string, OutletInfo>,
+  overrides: Record<string, Partial<OutletInfo>>
+): Record<string, OutletInfo> {
+  const merged: Record<string, OutletInfo> = { ...base };
+  for (const [rawDomain, patch] of Object.entries(overrides)) {
+    const dom = normalizeDomain(rawDomain);
+    if (!dom) continue;
+    const prev = merged[dom];
+    const paywall = patch.paywall ?? prev?.paywall ?? false;
+    const accessTier =
+      patch.accessTier ??
+      (patch.paywall !== undefined
+        ? patch.paywall
+          ? 'hard-paywall'
+          : 'free'
+        : prev?.accessTier ?? (paywall ? 'hard-paywall' : 'free'));
+    merged[dom] = {
+      domain: dom,
+      name: patch.name || prev?.name || dom,
+      bias: patch.bias ?? prev?.bias ?? 'unrated',
+      biasScore: patch.biasScore ?? prev?.biasScore ?? 0,
+      factuality: patch.factuality ?? prev?.factuality ?? 'unknown',
+      ownershipType: patch.ownershipType ?? prev?.ownershipType ?? 'unknown',
+      owner: patch.owner || prev?.owner || 'Custom Feed',
+      country: patch.country || prev?.country || 'INTL',
+      paywall,
+      accessTier,
+      aliases: patch.aliases ?? prev?.aliases,
+    };
+  }
+  return merged;
+}
+
+const PAYWALL_URL_PATTERN = /\/(subscriber|subscribers|premium|exclusives|paid-only|members-only)(\/|$|\?)/i;
+
+export function getArticleAccessTier(
+  article: Pick<import('../types').EnrichedArticle, 'url' | 'outlet'>
+): 'free' | 'metered' | 'hard-paywall' {
+  const declared = article.outlet?.accessTier;
+  if (declared === 'hard-paywall' || declared === 'metered') {
+    return declared;
+  }
+  if (article.outlet?.paywall) {
+    return 'hard-paywall';
+  }
+  if (article.url && PAYWALL_URL_PATTERN.test(article.url)) {
+    return 'hard-paywall';
+  }
+  return 'free';
+}
+
+export function isArticleExcludedByPaywall(
+  article: Pick<import('../types').EnrichedArticle, 'url' | 'outlet'>,
+  mode: import('../types').PaywallFilterMode
+): boolean {
+  if (mode === 'show-all') return false;
+  const tier = getArticleAccessTier(article);
+  if (mode === 'hide-hard') {
+    return tier === 'hard-paywall';
+  }
+  return tier === 'hard-paywall' || tier === 'metered' || Boolean(article.outlet?.paywall);
+}
+
+export function isArticleEligibleForFactuality(
+  article: Pick<import('../types').EnrichedArticle, 'outlet' | 'analysis'>,
+  mode: import('../types').FactualityFilterMode
+): boolean {
+  if (mode === 'any') return true;
+  const fact = article.outlet?.factuality || 'unknown';
+  if (mode === 'very-high-only') {
+    return fact === 'very-high';
+  }
+  if (fact === 'very-high' || fact === 'high') {
+    return true;
+  }
+  // Allow unrated/custom RSS articles only when AggroBias flags them as objective & low-spin
+  if (fact === 'unknown' && article.analysis) {
+    return (
+      article.analysis.objectivityScore >= 80 &&
+      article.analysis.sensationalismLevel === 'low'
+    );
+  }
+  return false;
+}
+

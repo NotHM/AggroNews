@@ -17,8 +17,15 @@ export default defineConfig({
     target: 'es2022',
     rollupOptions: {
       output: {
-        manualChunks: {
-          p2p: ['trystero'],
+        manualChunks(id) {
+          if (
+            id.includes('node_modules/trystero') ||
+            id.includes('node_modules/@trystero-p2p') ||
+            id.includes('node_modules/@noble/')
+          ) {
+            return 'p2p';
+          }
+          return undefined;
         },
       },
     },

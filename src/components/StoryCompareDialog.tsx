@@ -5,6 +5,7 @@ import { sanitizeExternalUrl } from '../services/newsFetcher';
 import { ALGO_VERSION } from '../lib/biasAnalyzer';
 import { getArticleVoteKey } from '../lib/personalBiasAlgo';
 import { VoteButtons } from './VoteButtons';
+import { getArticleAccessTier } from '../services/outletRegistry';
 
 interface StoryCompareDialogProps {
   cluster: StoryCluster | null;
@@ -57,6 +58,8 @@ export const StoryCompareDialog: React.FC<StoryCompareDialogProps> = ({
     framing,
     articles,
     analysisSummary,
+    hiddenPaywalledCount = 0,
+    hiddenLowFactualityCount = 0,
   } = cluster;
 
   const briefingParagraphs =
@@ -98,6 +101,16 @@ export const StoryCompareDialog: React.FC<StoryCompareDialogProps> = ({
             <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center' }}>
               <span className="category-tag">{category}</span>
               <span className="meta-chip">{ALGO_VERSION}</span>
+              {hiddenPaywalledCount > 0 && (
+                <span className="meta-chip filter-hidden-chip tabular-nums">
+                  {hiddenPaywalledCount} paywalled hidden by filter
+                </span>
+              )}
+              {hiddenLowFactualityCount > 0 && (
+                <span className="meta-chip filter-hidden-chip tabular-nums">
+                  {hiddenLowFactualityCount} lower-fact hidden by filter
+                </span>
+              )}
             </div>
             {blindspot && <span className="blindspot-badge">{blindspot.label}</span>}
           </div>
@@ -293,7 +306,13 @@ const ArticleItem: React.FC<ArticleItemProps> = ({ article, clusterId, onReadArt
   const biasLabel = getEffectiveBias(article);
   const factLabel = article.outlet?.factuality || 'unknown';
   const ownerLabel = article.outlet?.owner || 'Unknown Owner';
-  const paywall = article.outlet?.paywall;
+  const accessTier = getArticleAccessTier(article);
+  const accessLabel =
+    accessTier === 'hard-paywall'
+      ? 'Paywall'
+      : accessTier === 'metered'
+        ? 'Metered'
+        : 'Free';
   const analysis = article.analysis;
 
   return (
@@ -337,7 +356,10 @@ const ArticleItem: React.FC<ArticleItemProps> = ({ article, clusterId, onReadArt
       <div className="article-footer-row">
         <div className="article-item-meta">
           <span>Fact: {factLabel}</span>
-          <span>{paywall ? 'Paywall' : 'Free'} · {ownerLabel}</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
+            <span className={`access-badge access-${accessTier}`}>{accessLabel}</span>
+            <span>{ownerLabel}</span>
+          </span>
         </div>
         <div className="article-item-meta">
           <span style={{ fontSize: '0.68rem' }}>Rate framing:</span>

@@ -11,7 +11,8 @@
     "paywall": true,
     "aliases": [
       "404 Media"
-    ]
+    ],
+    "accessTier": "hard-paywall"
   },
   "9news.com": {
     "domain": "9news.com",
@@ -25,7 +26,8 @@
     "paywall": false,
     "aliases": [
       "9News"
-    ]
+    ],
+    "accessTier": "free"
   },
   "abc.net.au": {
     "domain": "abc.net.au",
@@ -39,7 +41,25 @@
     "paywall": false,
     "aliases": [
       "ABC Australia"
-    ]
+    ],
+    "accessTier": "free"
+  },
+  "abcnews.com": {
+    "domain": "abcnews.com",
+    "name": "ABC News",
+    "bias": "lean-left",
+    "biasScore": -0.6,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "The Walt Disney Company",
+    "country": "US",
+    "paywall": false,
+    "aliases": [
+      "ABC News",
+      "ABC",
+      "abcnews.com"
+    ],
+    "accessTier": "free"
   },
   "abcnews.go.com": {
     "domain": "abcnews.go.com",
@@ -55,7 +75,8 @@
       "ABC News",
       "ABC",
       "abcnews.com"
-    ]
+    ],
+    "accessTier": "free"
   },
   "aljazeera.com": {
     "domain": "aljazeera.com",
@@ -70,7 +91,8 @@
     "aliases": [
       "Al Jazeera",
       "Al Jazeera English"
-    ]
+    ],
+    "accessTier": "free"
   },
   "americanthinker.com": {
     "domain": "americanthinker.com",
@@ -84,7 +106,8 @@
     "paywall": false,
     "aliases": [
       "American Thinker"
-    ]
+    ],
+    "accessTier": "free"
   },
   "apnews.com": {
     "domain": "apnews.com",
@@ -100,7 +123,8 @@
       "AP News",
       "Associated Press",
       "AP"
-    ]
+    ],
+    "accessTier": "free"
   },
   "arstechnica.co.uk": {
     "domain": "arstechnica.co.uk",
@@ -114,7 +138,8 @@
     "paywall": false,
     "aliases": [
       "Ars Technica UK"
-    ]
+    ],
+    "accessTier": "free"
   },
   "arstechnica.com": {
     "domain": "arstechnica.com",
@@ -128,7 +153,8 @@
     "paywall": false,
     "aliases": [
       "Ars Technica"
-    ]
+    ],
+    "accessTier": "free"
   },
   "axios.com": {
     "domain": "axios.com",
@@ -142,7 +168,8 @@
     "paywall": false,
     "aliases": [
       "Axios"
-    ]
+    ],
+    "accessTier": "free"
   },
   "barrons.com": {
     "domain": "barrons.com",
@@ -157,7 +184,8 @@
     "aliases": [
       "Barron's",
       "Barrons"
-    ]
+    ],
+    "accessTier": "hard-paywall"
   },
   "bbc.co.uk": {
     "domain": "bbc.co.uk",
@@ -173,8 +201,10 @@
       "BBC",
       "BBC World",
       "BBC Business",
-      "BBC Tech"
-    ]
+      "BBC Tech",
+      "BBC News"
+    ],
+    "accessTier": "free"
   },
   "bbc.com": {
     "domain": "bbc.com",
@@ -190,7 +220,8 @@
       "BBC News",
       "BBC",
       "BBC World"
-    ]
+    ],
+    "accessTier": "free"
   },
   "bizpacreview.com": {
     "domain": "bizpacreview.com",
@@ -204,7 +235,8 @@
     "paywall": false,
     "aliases": [
       "BizPac Review"
-    ]
+    ],
+    "accessTier": "free"
   },
   "bleepingcomputer.com": {
     "domain": "bleepingcomputer.com",
@@ -218,7 +250,8 @@
     "paywall": false,
     "aliases": [
       "BleepingComputer"
-    ]
+    ],
+    "accessTier": "free"
   },
   "bloomberg.com": {
     "domain": "bloomberg.com",
@@ -233,7 +266,8 @@
     "aliases": [
       "Bloomberg",
       "Bloomberg News"
-    ]
+    ],
+    "accessTier": "hard-paywall"
   },
   "bostonglobe.com": {
     "domain": "bostonglobe.com",
@@ -247,7 +281,8 @@
     "paywall": true,
     "aliases": [
       "Boston Globe"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "breitbart.com": {
     "domain": "breitbart.com",
@@ -262,7 +297,8 @@
     "aliases": [
       "Breitbart",
       "Breitbart News"
-    ]
+    ],
+    "accessTier": "free"
   },
   "businessinsider.com": {
     "domain": "businessinsider.com",
@@ -273,11 +309,12 @@
     "ownershipType": "conglomerate",
     "owner": "Axel Springer SE",
     "country": "US",
-    "paywall": false,
+    "paywall": true,
     "aliases": [
       "Business Insider",
       "Insider"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "cbc.ca": {
     "domain": "cbc.ca",
@@ -292,7 +329,8 @@
     "aliases": [
       "CBC",
       "CBC News"
-    ]
+    ],
+    "accessTier": "free"
   },
   "cbsnews.com": {
     "domain": "cbsnews.com",
@@ -307,7 +345,8 @@
     "aliases": [
       "CBS News",
       "CBS"
-    ]
+    ],
+    "accessTier": "free"
   },
   "cgtn.com": {
     "domain": "cgtn.com",
@@ -321,7 +360,8 @@
     "paywall": false,
     "aliases": [
       "CGTN"
-    ]
+    ],
+    "accessTier": "free"
   },
   "chicagotribune.com": {
     "domain": "chicagotribune.com",
@@ -335,7 +375,8 @@
     "paywall": true,
     "aliases": [
       "Chicago Tribune"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "city-journal.org": {
     "domain": "city-journal.org",
@@ -349,7 +390,8 @@
     "paywall": false,
     "aliases": [
       "City Journal"
-    ]
+    ],
+    "accessTier": "free"
   },
   "cnbc.com": {
     "domain": "cnbc.com",
@@ -363,7 +405,8 @@
     "paywall": false,
     "aliases": [
       "CNBC"
-    ]
+    ],
+    "accessTier": "free"
   },
   "cnet.com": {
     "domain": "cnet.com",
@@ -377,7 +420,8 @@
     "paywall": false,
     "aliases": [
       "CNET"
-    ]
+    ],
+    "accessTier": "free"
   },
   "cnn.com": {
     "domain": "cnn.com",
@@ -392,7 +436,8 @@
     "aliases": [
       "CNN",
       "CNN News"
-    ]
+    ],
+    "accessTier": "free"
   },
   "coindesk.com": {
     "domain": "coindesk.com",
@@ -406,7 +451,8 @@
     "paywall": false,
     "aliases": [
       "CoinDesk"
-    ]
+    ],
+    "accessTier": "free"
   },
   "commentary.org": {
     "domain": "commentary.org",
@@ -420,7 +466,8 @@
     "paywall": true,
     "aliases": [
       "Commentary"
-    ]
+    ],
+    "accessTier": "hard-paywall"
   },
   "commondreams.org": {
     "domain": "commondreams.org",
@@ -434,7 +481,8 @@
     "paywall": false,
     "aliases": [
       "Common Dreams"
-    ]
+    ],
+    "accessTier": "free"
   },
   "csmonitor.com": {
     "domain": "csmonitor.com",
@@ -449,7 +497,8 @@
     "aliases": [
       "CSM",
       "Christian Science Monitor"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "cybernews.com": {
     "domain": "cybernews.com",
@@ -463,7 +512,8 @@
     "paywall": false,
     "aliases": [
       "Cybernews"
-    ]
+    ],
+    "accessTier": "free"
   },
   "dailycaller.com": {
     "domain": "dailycaller.com",
@@ -477,7 +527,8 @@
     "paywall": false,
     "aliases": [
       "Daily Caller"
-    ]
+    ],
+    "accessTier": "free"
   },
   "dailymail.co.uk": {
     "domain": "dailymail.co.uk",
@@ -492,7 +543,8 @@
     "aliases": [
       "Daily Mail",
       "Mail Online"
-    ]
+    ],
+    "accessTier": "free"
   },
   "dailywire.com": {
     "domain": "dailywire.com",
@@ -507,7 +559,8 @@
     "aliases": [
       "Daily Wire",
       "The Daily Wire"
-    ]
+    ],
+    "accessTier": "free"
   },
   "dallasnews.com": {
     "domain": "dallasnews.com",
@@ -521,7 +574,8 @@
     "paywall": true,
     "aliases": [
       "Dallas Morning News"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "deadline.com": {
     "domain": "deadline.com",
@@ -535,7 +589,8 @@
     "paywall": false,
     "aliases": [
       "Deadline"
-    ]
+    ],
+    "accessTier": "free"
   },
   "democracynow.org": {
     "domain": "democracynow.org",
@@ -549,7 +604,8 @@
     "paywall": false,
     "aliases": [
       "Democracy Now!"
-    ]
+    ],
+    "accessTier": "free"
   },
   "democratandchronicle.com": {
     "domain": "democratandchronicle.com",
@@ -563,7 +619,8 @@
     "paywall": true,
     "aliases": [
       "Democrat and Chronicle"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "dw.com": {
     "domain": "dw.com",
@@ -578,7 +635,8 @@
     "aliases": [
       "DW",
       "Deutsche Welle"
-    ]
+    ],
+    "accessTier": "free"
   },
   "economist.com": {
     "domain": "economist.com",
@@ -593,7 +651,8 @@
     "aliases": [
       "The Economist",
       "Economist"
-    ]
+    ],
+    "accessTier": "hard-paywall"
   },
   "engadget.com": {
     "domain": "engadget.com",
@@ -607,7 +666,8 @@
     "paywall": false,
     "aliases": [
       "Engadget"
-    ]
+    ],
+    "accessTier": "free"
   },
   "espn.com": {
     "domain": "espn.com",
@@ -621,7 +681,8 @@
     "paywall": false,
     "aliases": [
       "ESPN"
-    ]
+    ],
+    "accessTier": "free"
   },
   "euronews.com": {
     "domain": "euronews.com",
@@ -635,7 +696,8 @@
     "paywall": false,
     "aliases": [
       "Euronews"
-    ]
+    ],
+    "accessTier": "free"
   },
   "europeanspaceflight.com": {
     "domain": "europeanspaceflight.com",
@@ -649,7 +711,8 @@
     "paywall": false,
     "aliases": [
       "European Spaceflight"
-    ]
+    ],
+    "accessTier": "free"
   },
   "fool.com": {
     "domain": "fool.com",
@@ -664,7 +727,8 @@
     "aliases": [
       "Motley Fool",
       "The Motley Fool"
-    ]
+    ],
+    "accessTier": "free"
   },
   "forbes.com": {
     "domain": "forbes.com",
@@ -678,6 +742,38 @@
     "paywall": false,
     "aliases": [
       "Forbes"
+    ],
+    "accessTier": "free"
+  },
+  "foreignaffairs.com": {
+    "domain": "foreignaffairs.com",
+    "name": "Foreign Affairs",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "very-high",
+    "ownershipType": "nonprofit",
+    "owner": "Council on Foreign Relations",
+    "country": "US",
+    "paywall": true,
+    "accessTier": "metered",
+    "aliases": [
+      "Foreign Affairs"
+    ]
+  },
+  "foreignpolicy.com": {
+    "domain": "foreignpolicy.com",
+    "name": "Foreign Policy",
+    "bias": "center",
+    "biasScore": -0.1,
+    "factuality": "high",
+    "ownershipType": "conglomerate",
+    "owner": "Graham Holdings Company",
+    "country": "US",
+    "paywall": true,
+    "accessTier": "metered",
+    "aliases": [
+      "Foreign Policy",
+      "FP"
     ]
   },
   "fortune.com": {
@@ -689,10 +785,11 @@
     "ownershipType": "billionaire",
     "owner": "Chatchaval Jiaravanon",
     "country": "US",
-    "paywall": false,
+    "paywall": true,
     "aliases": [
       "Fortune"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "foxbusiness.com": {
     "domain": "foxbusiness.com",
@@ -706,7 +803,8 @@
     "paywall": false,
     "aliases": [
       "Fox Business"
-    ]
+    ],
+    "accessTier": "free"
   },
   "foxnews.com": {
     "domain": "foxnews.com",
@@ -722,7 +820,8 @@
       "Fox News",
       "Fox",
       "FOX News"
-    ]
+    ],
+    "accessTier": "free"
   },
   "france24.com": {
     "domain": "france24.com",
@@ -736,7 +835,8 @@
     "paywall": false,
     "aliases": [
       "France 24"
-    ]
+    ],
+    "accessTier": "free"
   },
   "freebeacon.com": {
     "domain": "freebeacon.com",
@@ -751,7 +851,8 @@
     "aliases": [
       "Free Beacon",
       "Washington Free Beacon"
-    ]
+    ],
+    "accessTier": "free"
   },
   "ft.com": {
     "domain": "ft.com",
@@ -766,7 +867,8 @@
     "aliases": [
       "Financial Times",
       "FT"
-    ]
+    ],
+    "accessTier": "hard-paywall"
   },
   "globalnews.ca": {
     "domain": "globalnews.ca",
@@ -780,7 +882,8 @@
     "paywall": false,
     "aliases": [
       "Global News"
-    ]
+    ],
+    "accessTier": "free"
   },
   "globaltimes.cn": {
     "domain": "globaltimes.cn",
@@ -794,6 +897,23 @@
     "paywall": false,
     "aliases": [
       "Global Times"
+    ],
+    "accessTier": "free"
+  },
+  "globeandmail.com": {
+    "domain": "globeandmail.com",
+    "name": "The Globe and Mail",
+    "bias": "center",
+    "biasScore": -0.1,
+    "factuality": "high",
+    "ownershipType": "billionaire",
+    "owner": "The Woodbridge Company",
+    "country": "CA",
+    "paywall": true,
+    "accessTier": "metered",
+    "aliases": [
+      "Globe and Mail",
+      "theglobeandmail.com"
     ]
   },
   "haaretz.com": {
@@ -808,7 +928,8 @@
     "paywall": true,
     "aliases": [
       "Haaretz"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "handelsblatt.com": {
     "domain": "handelsblatt.com",
@@ -822,7 +943,8 @@
     "paywall": true,
     "aliases": [
       "Handelsblatt"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "hollywoodreporter.com": {
     "domain": "hollywoodreporter.com",
@@ -837,7 +959,8 @@
     "aliases": [
       "Hollywood Reporter",
       "The Hollywood Reporter"
-    ]
+    ],
+    "accessTier": "free"
   },
   "hotair.com": {
     "domain": "hotair.com",
@@ -851,7 +974,8 @@
     "paywall": false,
     "aliases": [
       "Hot Air"
-    ]
+    ],
+    "accessTier": "free"
   },
   "houstonchronicle.com": {
     "domain": "houstonchronicle.com",
@@ -865,7 +989,8 @@
     "paywall": true,
     "aliases": [
       "Houston Chronicle"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "huffpost.com": {
     "domain": "huffpost.com",
@@ -880,7 +1005,8 @@
     "aliases": [
       "HuffPost",
       "Huffington Post"
-    ]
+    ],
+    "accessTier": "free"
   },
   "independent.co.uk": {
     "domain": "independent.co.uk",
@@ -895,7 +1021,8 @@
     "aliases": [
       "The Independent",
       "Independent"
-    ]
+    ],
+    "accessTier": "free"
   },
   "insider.com": {
     "domain": "insider.com",
@@ -910,7 +1037,8 @@
     "aliases": [
       "Insider",
       "Business Insider"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "investopedia.com": {
     "domain": "investopedia.com",
@@ -924,7 +1052,8 @@
     "paywall": false,
     "aliases": [
       "Investopedia"
-    ]
+    ],
+    "accessTier": "free"
   },
   "jacobin.com": {
     "domain": "jacobin.com",
@@ -938,7 +1067,8 @@
     "paywall": false,
     "aliases": [
       "Jacobin"
-    ]
+    ],
+    "accessTier": "free"
   },
   "japantimes.co.jp": {
     "domain": "japantimes.co.jp",
@@ -953,7 +1083,8 @@
     "aliases": [
       "Japan Times",
       "The Japan Times"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "justthenews.com": {
     "domain": "justthenews.com",
@@ -968,7 +1099,8 @@
     "aliases": [
       "Just The News",
       "Just the News"
-    ]
+    ],
+    "accessTier": "free"
   },
   "kyivindependent.com": {
     "domain": "kyivindependent.com",
@@ -983,7 +1115,8 @@
     "aliases": [
       "Kyiv Independent",
       "The Kyiv Independent"
-    ]
+    ],
+    "accessTier": "free"
   },
   "latimes.com": {
     "domain": "latimes.com",
@@ -998,7 +1131,8 @@
     "aliases": [
       "Los Angeles Times",
       "LA Times"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "lemonde.fr": {
     "domain": "lemonde.fr",
@@ -1012,7 +1146,8 @@
     "paywall": true,
     "aliases": [
       "Le Monde"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "marketwatch.com": {
     "domain": "marketwatch.com",
@@ -1026,7 +1161,8 @@
     "paywall": false,
     "aliases": [
       "MarketWatch"
-    ]
+    ],
+    "accessTier": "free"
   },
   "mentalfloss.com": {
     "domain": "mentalfloss.com",
@@ -1040,7 +1176,8 @@
     "paywall": false,
     "aliases": [
       "Mental Floss"
-    ]
+    ],
+    "accessTier": "free"
   },
   "miamiherald.com": {
     "domain": "miamiherald.com",
@@ -1054,7 +1191,8 @@
     "paywall": true,
     "aliases": [
       "Miami Herald"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "motherjones.com": {
     "domain": "motherjones.com",
@@ -1068,7 +1206,8 @@
     "paywall": false,
     "aliases": [
       "Mother Jones"
-    ]
+    ],
+    "accessTier": "free"
   },
   "msnbc.com": {
     "domain": "msnbc.com",
@@ -1082,7 +1221,8 @@
     "paywall": false,
     "aliases": [
       "MSNBC"
-    ]
+    ],
+    "accessTier": "free"
   },
   "nasa.gov": {
     "domain": "nasa.gov",
@@ -1096,7 +1236,8 @@
     "paywall": false,
     "aliases": [
       "NASA"
-    ]
+    ],
+    "accessTier": "free"
   },
   "nasaspaceflight.com": {
     "domain": "nasaspaceflight.com",
@@ -1110,7 +1251,8 @@
     "paywall": false,
     "aliases": [
       "NASASpaceFlight"
-    ]
+    ],
+    "accessTier": "free"
   },
   "nationalinterest.org": {
     "domain": "nationalinterest.org",
@@ -1125,7 +1267,8 @@
     "aliases": [
       "National Interest",
       "The National Interest"
-    ]
+    ],
+    "accessTier": "free"
   },
   "nationalreview.com": {
     "domain": "nationalreview.com",
@@ -1139,7 +1282,8 @@
     "paywall": false,
     "aliases": [
       "National Review"
-    ]
+    ],
+    "accessTier": "free"
   },
   "nature.com": {
     "domain": "nature.com",
@@ -1153,7 +1297,8 @@
     "paywall": true,
     "aliases": [
       "Nature"
-    ]
+    ],
+    "accessTier": "hard-paywall"
   },
   "nbcnews.com": {
     "domain": "nbcnews.com",
@@ -1168,7 +1313,8 @@
     "aliases": [
       "NBC News",
       "NBC"
-    ]
+    ],
+    "accessTier": "free"
   },
   "newsmax.com": {
     "domain": "newsmax.com",
@@ -1182,7 +1328,8 @@
     "paywall": false,
     "aliases": [
       "Newsmax"
-    ]
+    ],
+    "accessTier": "free"
   },
   "newsweek.com": {
     "domain": "newsweek.com",
@@ -1196,7 +1343,8 @@
     "paywall": false,
     "aliases": [
       "Newsweek"
-    ]
+    ],
+    "accessTier": "free"
   },
   "newyorker.com": {
     "domain": "newyorker.com",
@@ -1211,7 +1359,8 @@
     "aliases": [
       "New Yorker",
       "The New Yorker"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "nikkei.com": {
     "domain": "nikkei.com",
@@ -1226,7 +1375,8 @@
     "aliases": [
       "Nikkei",
       "Nikkei Asia"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "npr.org": {
     "domain": "npr.org",
@@ -1240,7 +1390,8 @@
     "paywall": false,
     "aliases": [
       "NPR"
-    ]
+    ],
+    "accessTier": "free"
   },
   "nypost.com": {
     "domain": "nypost.com",
@@ -1256,7 +1407,8 @@
       "New York Post",
       "NY Post",
       "Nypost"
-    ]
+    ],
+    "accessTier": "free"
   },
   "nytimes.com": {
     "domain": "nytimes.com",
@@ -1272,7 +1424,8 @@
       "New York Times",
       "NYT",
       "The New York Times"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "oann.com": {
     "domain": "oann.com",
@@ -1288,7 +1441,8 @@
       "OAN",
       "OANN",
       "One America News"
-    ]
+    ],
+    "accessTier": "free"
   },
   "oregonlive.com": {
     "domain": "oregonlive.com",
@@ -1304,7 +1458,8 @@
       "OregonLive",
       "OregonLive.com",
       "The Oregonian"
-    ]
+    ],
+    "accessTier": "free"
   },
   "pbs.org": {
     "domain": "pbs.org",
@@ -1320,7 +1475,8 @@
       "PBS",
       "PBS News",
       "PBS NewsHour"
-    ]
+    ],
+    "accessTier": "free"
   },
   "phys.org": {
     "domain": "phys.org",
@@ -1334,7 +1490,8 @@
     "paywall": false,
     "aliases": [
       "Phys.org"
-    ]
+    ],
+    "accessTier": "free"
   },
   "pjmedia.com": {
     "domain": "pjmedia.com",
@@ -1348,7 +1505,8 @@
     "paywall": false,
     "aliases": [
       "PJ Media"
-    ]
+    ],
+    "accessTier": "free"
   },
   "politico.com": {
     "domain": "politico.com",
@@ -1363,7 +1521,8 @@
     "aliases": [
       "Politico",
       "Politico News"
-    ]
+    ],
+    "accessTier": "free"
   },
   "politico.eu": {
     "domain": "politico.eu",
@@ -1377,7 +1536,8 @@
     "paywall": false,
     "aliases": [
       "POLITICO Europe"
-    ]
+    ],
+    "accessTier": "free"
   },
   "propublica.org": {
     "domain": "propublica.org",
@@ -1391,7 +1551,8 @@
     "paywall": false,
     "aliases": [
       "ProPublica"
-    ]
+    ],
+    "accessTier": "free"
   },
   "puck.news": {
     "domain": "puck.news",
@@ -1405,7 +1566,8 @@
     "paywall": true,
     "aliases": [
       "Puck"
-    ]
+    ],
+    "accessTier": "hard-paywall"
   },
   "rawstory.com": {
     "domain": "rawstory.com",
@@ -1419,7 +1581,8 @@
     "paywall": false,
     "aliases": [
       "Raw Story"
-    ]
+    ],
+    "accessTier": "free"
   },
   "realclearpolitics.com": {
     "domain": "realclearpolitics.com",
@@ -1434,7 +1597,8 @@
     "aliases": [
       "RealClearPolitics",
       "RCP"
-    ]
+    ],
+    "accessTier": "free"
   },
   "realsimple.com": {
     "domain": "realsimple.com",
@@ -1448,7 +1612,8 @@
     "paywall": false,
     "aliases": [
       "Real Simple"
-    ]
+    ],
+    "accessTier": "free"
   },
   "reason.com": {
     "domain": "reason.com",
@@ -1462,7 +1627,8 @@
     "paywall": false,
     "aliases": [
       "Reason"
-    ]
+    ],
+    "accessTier": "free"
   },
   "redstate.com": {
     "domain": "redstate.com",
@@ -1476,7 +1642,8 @@
     "paywall": false,
     "aliases": [
       "RedState"
-    ]
+    ],
+    "accessTier": "free"
   },
   "restofworld.org": {
     "domain": "restofworld.org",
@@ -1490,7 +1657,8 @@
     "paywall": false,
     "aliases": [
       "Rest of World"
-    ]
+    ],
+    "accessTier": "free"
   },
   "reuters.com": {
     "domain": "reuters.com",
@@ -1505,7 +1673,8 @@
     "aliases": [
       "Reuters",
       "Reuters News"
-    ]
+    ],
+    "accessTier": "free"
   },
   "rferl.org": {
     "domain": "rferl.org",
@@ -1520,7 +1689,8 @@
     "aliases": [
       "RFE/RL",
       "Radio Free Europe"
-    ]
+    ],
+    "accessTier": "free"
   },
   "rt.com": {
     "domain": "rt.com",
@@ -1535,7 +1705,8 @@
     "aliases": [
       "RT",
       "Russia Today"
-    ]
+    ],
+    "accessTier": "free"
   },
   "salon.com": {
     "domain": "salon.com",
@@ -1549,7 +1720,8 @@
     "paywall": false,
     "aliases": [
       "Salon"
-    ]
+    ],
+    "accessTier": "free"
   },
   "sciencedaily.com": {
     "domain": "sciencedaily.com",
@@ -1563,7 +1735,8 @@
     "paywall": false,
     "aliases": [
       "ScienceDaily"
-    ]
+    ],
+    "accessTier": "free"
   },
   "scientificamerican.com": {
     "domain": "scientificamerican.com",
@@ -1577,7 +1750,8 @@
     "paywall": true,
     "aliases": [
       "Scientific American"
-    ]
+    ],
+    "accessTier": "hard-paywall"
   },
   "scmp.com": {
     "domain": "scmp.com",
@@ -1592,7 +1766,8 @@
     "aliases": [
       "SCMP",
       "South China Morning Post"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "seattletimes.com": {
     "domain": "seattletimes.com",
@@ -1607,7 +1782,8 @@
     "aliases": [
       "Seattle Times",
       "The Seattle Times"
-    ]
+    ],
+    "accessTier": "hard-paywall"
   },
   "semafor.com": {
     "domain": "semafor.com",
@@ -1621,7 +1797,8 @@
     "paywall": false,
     "aliases": [
       "Semafor"
-    ]
+    ],
+    "accessTier": "free"
   },
   "sfchronicle.com": {
     "domain": "sfchronicle.com",
@@ -1636,7 +1813,8 @@
     "aliases": [
       "SF Chronicle",
       "San Francisco Chronicle"
-    ]
+    ],
+    "accessTier": "hard-paywall"
   },
   "sky.com": {
     "domain": "sky.com",
@@ -1651,7 +1829,8 @@
     "aliases": [
       "Sky News",
       "Sky"
-    ]
+    ],
+    "accessTier": "free"
   },
   "skynews.com": {
     "domain": "skynews.com",
@@ -1668,7 +1847,8 @@
       "Sky",
       "news.sky.com",
       "sky.com"
-    ]
+    ],
+    "accessTier": "free"
   },
   "slate.com": {
     "domain": "slate.com",
@@ -1682,7 +1862,8 @@
     "paywall": false,
     "aliases": [
       "Slate"
-    ]
+    ],
+    "accessTier": "free"
   },
   "smh.com.au": {
     "domain": "smh.com.au",
@@ -1697,7 +1878,8 @@
     "aliases": [
       "SMH",
       "Sydney Morning Herald"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "space.com": {
     "domain": "space.com",
@@ -1711,7 +1893,8 @@
     "paywall": false,
     "aliases": [
       "Space.com"
-    ]
+    ],
+    "accessTier": "free"
   },
   "spacenews.com": {
     "domain": "spacenews.com",
@@ -1725,7 +1908,8 @@
     "paywall": false,
     "aliases": [
       "SpaceNews"
-    ]
+    ],
+    "accessTier": "free"
   },
   "spectator.org": {
     "domain": "spectator.org",
@@ -1739,7 +1923,8 @@
     "paywall": false,
     "aliases": [
       "American Spectator"
-    ]
+    ],
+    "accessTier": "free"
   },
   "spiegel.de": {
     "domain": "spiegel.de",
@@ -1754,7 +1939,8 @@
     "aliases": [
       "Der Spiegel",
       "Spiegel"
-    ]
+    ],
+    "accessTier": "hard-paywall"
   },
   "startribune.com": {
     "domain": "startribune.com",
@@ -1769,7 +1955,8 @@
     "aliases": [
       "Star Tribune",
       "Minnesota Star Tribune"
-    ]
+    ],
+    "accessTier": "hard-paywall"
   },
   "statnews.com": {
     "domain": "statnews.com",
@@ -1783,7 +1970,8 @@
     "paywall": true,
     "aliases": [
       "STAT"
-    ]
+    ],
+    "accessTier": "hard-paywall"
   },
   "stlpr.org": {
     "domain": "stlpr.org",
@@ -1797,7 +1985,8 @@
     "paywall": false,
     "aliases": [
       "STLPR"
-    ]
+    ],
+    "accessTier": "free"
   },
   "straitstimes.com": {
     "domain": "straitstimes.com",
@@ -1812,7 +2001,8 @@
     "aliases": [
       "Straits Times",
       "The Straits Times"
-    ]
+    ],
+    "accessTier": "hard-paywall"
   },
   "tass.com": {
     "domain": "tass.com",
@@ -1826,7 +2016,8 @@
     "paywall": false,
     "aliases": [
       "TASS"
-    ]
+    ],
+    "accessTier": "free"
   },
   "techcrunch.com": {
     "domain": "techcrunch.com",
@@ -1840,7 +2031,8 @@
     "paywall": false,
     "aliases": [
       "TechCrunch"
-    ]
+    ],
+    "accessTier": "free"
   },
   "telegraph.co.uk": {
     "domain": "telegraph.co.uk",
@@ -1855,7 +2047,8 @@
     "aliases": [
       "Telegraph",
       "The Telegraph"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "teslarati.com": {
     "domain": "teslarati.com",
@@ -1869,7 +2062,8 @@
     "paywall": false,
     "aliases": [
       "Teslarati"
-    ]
+    ],
+    "accessTier": "free"
   },
   "theamericanconservative.com": {
     "domain": "theamericanconservative.com",
@@ -1883,7 +2077,8 @@
     "paywall": false,
     "aliases": [
       "American Conservative"
-    ]
+    ],
+    "accessTier": "free"
   },
   "theatlantic.com": {
     "domain": "theatlantic.com",
@@ -1898,6 +2093,22 @@
     "aliases": [
       "The Atlantic",
       "Atlantic"
+    ],
+    "accessTier": "metered"
+  },
+  "theaustralian.com.au": {
+    "domain": "theaustralian.com.au",
+    "name": "The Australian",
+    "bias": "lean-right",
+    "biasScore": 0.8,
+    "factuality": "mostly-factual",
+    "ownershipType": "billionaire",
+    "owner": "News Corp Australia",
+    "country": "AU",
+    "paywall": true,
+    "accessTier": "hard-paywall",
+    "aliases": [
+      "The Australian"
     ]
   },
   "theblaze.com": {
@@ -1913,7 +2124,8 @@
     "aliases": [
       "TheBlaze",
       "Blaze Media"
-    ]
+    ],
+    "accessTier": "free"
   },
   "theconversation.com": {
     "domain": "theconversation.com",
@@ -1927,7 +2139,8 @@
     "paywall": false,
     "aliases": [
       "The Conversation"
-    ]
+    ],
+    "accessTier": "free"
   },
   "thedailybeast.com": {
     "domain": "thedailybeast.com",
@@ -1942,7 +2155,8 @@
     "aliases": [
       "Daily Beast",
       "The Daily Beast"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "thedispatch.com": {
     "domain": "thedispatch.com",
@@ -1956,8 +2170,10 @@
     "paywall": true,
     "aliases": [
       "The Dispatch",
-      "Dispatch"
-    ]
+      "Dispatch",
+      "dispatch.com"
+    ],
+    "accessTier": "metered"
   },
   "theepochtimes.com": {
     "domain": "theepochtimes.com",
@@ -1972,7 +2188,8 @@
     "aliases": [
       "Epoch Times",
       "The Epoch Times"
-    ]
+    ],
+    "accessTier": "hard-paywall"
   },
   "thefederalist.com": {
     "domain": "thefederalist.com",
@@ -1987,7 +2204,8 @@
     "aliases": [
       "The Federalist",
       "Federalist"
-    ]
+    ],
+    "accessTier": "free"
   },
   "thegatewaypundit.com": {
     "domain": "thegatewaypundit.com",
@@ -2001,7 +2219,8 @@
     "paywall": false,
     "aliases": [
       "Gateway Pundit"
-    ]
+    ],
+    "accessTier": "free"
   },
   "theglobeandmail.com": {
     "domain": "theglobeandmail.com",
@@ -2016,7 +2235,8 @@
     "aliases": [
       "Globe and Mail",
       "The Globe and Mail"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "theguardian.com": {
     "domain": "theguardian.com",
@@ -2032,7 +2252,8 @@
       "Guardian",
       "The Guardian",
       "Guardian World"
-    ]
+    ],
+    "accessTier": "free"
   },
   "thehill.com": {
     "domain": "thehill.com",
@@ -2047,6 +2268,22 @@
     "aliases": [
       "The Hill",
       "Hill"
+    ],
+    "accessTier": "free"
+  },
+  "theinformation.com": {
+    "domain": "theinformation.com",
+    "name": "The Information",
+    "bias": "center",
+    "biasScore": 0,
+    "factuality": "high",
+    "ownershipType": "independent",
+    "owner": "The Information",
+    "country": "US",
+    "paywall": true,
+    "accessTier": "hard-paywall",
+    "aliases": [
+      "The Information"
     ]
   },
   "theintercept.com": {
@@ -2061,7 +2298,8 @@
     "paywall": false,
     "aliases": [
       "The Intercept"
-    ]
+    ],
+    "accessTier": "free"
   },
   "theregister.com": {
     "domain": "theregister.com",
@@ -2075,7 +2313,8 @@
     "paywall": false,
     "aliases": [
       "The Register"
-    ]
+    ],
+    "accessTier": "free"
   },
   "thestreet.com": {
     "domain": "thestreet.com",
@@ -2089,6 +2328,40 @@
     "paywall": false,
     "aliases": [
       "TheStreet"
+    ],
+    "accessTier": "free"
+  },
+  "thetimes.co.uk": {
+    "domain": "thetimes.co.uk",
+    "name": "The Times (UK)",
+    "bias": "lean-right",
+    "biasScore": 0.45,
+    "factuality": "high",
+    "ownershipType": "billionaire",
+    "owner": "News UK (Murdoch)",
+    "country": "GB",
+    "paywall": true,
+    "accessTier": "hard-paywall",
+    "aliases": [
+      "The Times UK",
+      "Sunday Times"
+    ]
+  },
+  "thetimes.com": {
+    "domain": "thetimes.com",
+    "name": "The Times",
+    "bias": "lean-right",
+    "biasScore": 0.45,
+    "factuality": "high",
+    "ownershipType": "billionaire",
+    "owner": "News UK (Murdoch)",
+    "country": "GB",
+    "paywall": true,
+    "accessTier": "hard-paywall",
+    "aliases": [
+      "The Times",
+      "Times of London",
+      "thetimes.co.uk"
     ]
   },
   "theverge.com": {
@@ -2104,7 +2377,8 @@
     "aliases": [
       "The Verge",
       "Verge"
-    ]
+    ],
+    "accessTier": "free"
   },
   "time.com": {
     "domain": "time.com",
@@ -2119,7 +2393,8 @@
     "aliases": [
       "Time",
       "TIME"
-    ]
+    ],
+    "accessTier": "hard-paywall"
   },
   "timesofisrael.com": {
     "domain": "timesofisrael.com",
@@ -2134,7 +2409,8 @@
     "aliases": [
       "Times of Israel",
       "The Times of Israel"
-    ]
+    ],
+    "accessTier": "free"
   },
   "townhall.com": {
     "domain": "townhall.com",
@@ -2148,7 +2424,8 @@
     "paywall": false,
     "aliases": [
       "Townhall"
-    ]
+    ],
+    "accessTier": "free"
   },
   "usatoday.com": {
     "domain": "usatoday.com",
@@ -2162,7 +2439,8 @@
     "paywall": false,
     "aliases": [
       "USA Today"
-    ]
+    ],
+    "accessTier": "free"
   },
   "variety.com": {
     "domain": "variety.com",
@@ -2176,7 +2454,8 @@
     "paywall": false,
     "aliases": [
       "Variety"
-    ]
+    ],
+    "accessTier": "free"
   },
   "viewfromthewing.com": {
     "domain": "viewfromthewing.com",
@@ -2190,7 +2469,8 @@
     "paywall": false,
     "aliases": [
       "View from the Wing"
-    ]
+    ],
+    "accessTier": "free"
   },
   "visualcapitalist.com": {
     "domain": "visualcapitalist.com",
@@ -2204,7 +2484,8 @@
     "paywall": false,
     "aliases": [
       "Visual Capitalist"
-    ]
+    ],
+    "accessTier": "free"
   },
   "vox.com": {
     "domain": "vox.com",
@@ -2218,7 +2499,8 @@
     "paywall": false,
     "aliases": [
       "Vox"
-    ]
+    ],
+    "accessTier": "free"
   },
   "washingtonexaminer.com": {
     "domain": "washingtonexaminer.com",
@@ -2232,7 +2514,8 @@
     "paywall": false,
     "aliases": [
       "Washington Examiner"
-    ]
+    ],
+    "accessTier": "free"
   },
   "washingtonpost.com": {
     "domain": "washingtonpost.com",
@@ -2248,7 +2531,8 @@
       "Washington Post",
       "The Washington Post",
       "WaPo"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "washingtontimes.com": {
     "domain": "washingtontimes.com",
@@ -2262,7 +2546,8 @@
     "paywall": false,
     "aliases": [
       "Washington Times"
-    ]
+    ],
+    "accessTier": "free"
   },
   "wccftech.com": {
     "domain": "wccftech.com",
@@ -2276,7 +2561,8 @@
     "paywall": false,
     "aliases": [
       "Wccftech"
-    ]
+    ],
+    "accessTier": "free"
   },
   "westernjournal.com": {
     "domain": "westernjournal.com",
@@ -2290,7 +2576,8 @@
     "paywall": false,
     "aliases": [
       "Western Journal"
-    ]
+    ],
+    "accessTier": "free"
   },
   "wired.com": {
     "domain": "wired.com",
@@ -2304,7 +2591,8 @@
     "paywall": true,
     "aliases": [
       "Wired"
-    ]
+    ],
+    "accessTier": "metered"
   },
   "wlky.com": {
     "domain": "wlky.com",
@@ -2318,7 +2606,8 @@
     "paywall": false,
     "aliases": [
       "WLKY"
-    ]
+    ],
+    "accessTier": "free"
   },
   "wsj.com": {
     "domain": "wsj.com",
@@ -2334,7 +2623,8 @@
       "WSJ",
       "Wall Street Journal",
       "The Wall Street Journal"
-    ]
+    ],
+    "accessTier": "hard-paywall"
   },
   "xinhuanet.com": {
     "domain": "xinhuanet.com",
@@ -2348,7 +2638,8 @@
     "paywall": false,
     "aliases": [
       "Xinhua"
-    ]
+    ],
+    "accessTier": "free"
   },
   "yahoo.com": {
     "domain": "yahoo.com",
@@ -2364,7 +2655,8 @@
       "Yahoo Finance",
       "Yahoo! Finance",
       "Yahoo"
-    ]
+    ],
+    "accessTier": "free"
   },
   "zdnet.com": {
     "domain": "zdnet.com",
@@ -2379,7 +2671,8 @@
     "aliases": [
       "ZDNET",
       "ZDNet"
-    ]
+    ],
+    "accessTier": "free"
   },
   "zerohedge.com": {
     "domain": "zerohedge.com",
@@ -2394,22 +2687,7 @@
     "aliases": [
       "ZeroHedge",
       "Zero Hedge"
-    ]
-  },
-  "abcnews.com": {
-    "domain": "abcnews.com",
-    "name": "ABC News",
-    "bias": "lean-left",
-    "biasScore": -0.6,
-    "factuality": "high",
-    "ownershipType": "conglomerate",
-    "owner": "The Walt Disney Company",
-    "country": "US",
-    "paywall": false,
-    "aliases": [
-      "ABC News",
-      "ABC",
-      "abcnews.com"
-    ]
+    ],
+    "accessTier": "free"
   }
 }

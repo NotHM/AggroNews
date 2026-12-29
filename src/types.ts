@@ -71,6 +71,7 @@ export interface OutletInfo {
   owner: string;
   country: string;
   paywall: boolean;
+  accessTier?: 'free' | 'metered' | 'hard-paywall';
   aliases?: string[];
 }
 
@@ -137,6 +138,42 @@ export interface StoryCluster {
   keywords: string[];
   rankScore: number;
   analysisSummary?: ClusterAnalysisSummary;
+  hiddenPaywalledCount?: number;
+  hiddenLowFactualityCount?: number;
+}
+
+export type MultiSourceMode = 'any' | '2+' | '3+' | 'cross-spectrum';
+export type FactualityFilterMode = 'any' | 'high-only' | 'very-high-only';
+export type PaywallFilterMode = 'show-all' | 'hide-hard' | 'hide-all';
+export type StorySortMode = 'relevance' | 'rank' | 'recent' | 'objective' | 'polarized' | 'blindspot';
+
+export interface FeedFilterState {
+  topic: TopicCategory;
+  searchQuery: string;
+  multiSourceMode: MultiSourceMode;
+  factualityMode: FactualityFilterMode;
+  paywallMode: PaywallFilterMode;
+  independentOnly: boolean;
+}
+
+export type CustomFeedTransport = 'direct' | 'allorigins' | 'corsproxy' | 'rss2json';
+
+export interface CustomRssFeed {
+  id: string;
+  url: string;
+  title: string;
+  domain: string;
+  category: ArticleCategory | 'auto';
+  enabled: boolean;
+  directOnly: boolean;
+  customBias?: BiasRating;
+  customFactuality?: FactualityRating;
+  customPaywall?: boolean;
+  lastFetchedAt?: string;
+  lastItemCount?: number;
+  lastTransport?: CustomFeedTransport;
+  lastError?: string;
+  addedAt?: string;
 }
 
 export type TtsPlayerStatus =
@@ -178,7 +215,7 @@ export interface CatchUpPlayerSnapshot {
 export interface SourceStatus {
   id: string;
   label: string;
-  tier: 'snapshot' | 'live' | 'byok';
+  tier: 'snapshot' | 'live' | 'byok' | 'custom';
   status: 'idle' | 'loading' | 'ok' | 'degraded' | 'error';
   count: number;
   message?: string;
@@ -228,6 +265,15 @@ export interface P2PVoteDelta {
   vote: VoteValue;
   seq: number;
   tsBucket: number;
+  pqAlg?: 'ML-DSA-65';
+  pqPubKey?: string;
+  pqSig?: string;
+}
+
+export interface P2PRelayConfig {
+  enabled: boolean;
+  relays: string[];
+  roomKey: string;
 }
 
 export interface VoteTally {
@@ -263,6 +309,10 @@ export interface P2PMeshStatus {
   connectedPeers: number;
   totalAnonVotesTracked: number;
   myVoteCount: number;
+  connectedRelays?: number;
+  totalRelays?: number;
+  pqVerifiedVotes?: number;
+  cipherSuite?: string;
 }
 
 export interface TopicAffinityEntry {
@@ -305,4 +355,5 @@ export interface PurgeReport {
   workersTerminated: number;
   completedAt: string;
 }
+
 

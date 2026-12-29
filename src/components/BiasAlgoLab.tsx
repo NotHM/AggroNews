@@ -183,9 +183,11 @@ export const BiasAlgoLab: React.FC<BiasAlgoLabProps> = ({
           </div>
 
           <div className="algo-sliders">
-            <label className="slider-row">
+            <label className="slider-row" htmlFor="algo-weight-prior">
               <span>Outlet Prior Weight</span>
               <input
+                id="algo-weight-prior"
+                name="algo-weight-prior"
                 type="range"
                 min="0"
                 max="1"
@@ -195,9 +197,11 @@ export const BiasAlgoLab: React.FC<BiasAlgoLabProps> = ({
               />
               <span className="tabular-nums">{config.weights.priorWeight.toFixed(2)}</span>
             </label>
-            <label className="slider-row">
+            <label className="slider-row" htmlFor="algo-weight-lexical">
               <span>Lexical Framing Weight</span>
               <input
+                id="algo-weight-lexical"
+                name="algo-weight-lexical"
                 type="range"
                 min="0"
                 max="1"
@@ -207,9 +211,11 @@ export const BiasAlgoLab: React.FC<BiasAlgoLabProps> = ({
               />
               <span className="tabular-nums">{config.weights.lexicalWeight.toFixed(2)}</span>
             </label>
-            <label className="slider-row">
+            <label className="slider-row" htmlFor="algo-weight-divergence">
               <span>Cluster Divergence Weight</span>
               <input
+                id="algo-weight-divergence"
+                name="algo-weight-divergence"
                 type="range"
                 min="0"
                 max="1"
@@ -332,15 +338,20 @@ export const BiasAlgoLab: React.FC<BiasAlgoLabProps> = ({
             </p>
           </div>
           <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
+            <label htmlFor="algo-table-query" className="visually-hidden">Filter outlets</label>
             <input
+              id="algo-table-query"
+              name="algo-table-query"
               type="text"
               className="search-input"
               placeholder="Filter outlets..."
               value={tableQuery}
               onChange={(e) => setTableQuery(e.target.value)}
             />
-            <label className="checkbox-label">
+            <label className="checkbox-label" htmlFor="algo-unrated-only">
               <input
+                id="algo-unrated-only"
+                name="algo-unrated-only"
                 type="checkbox"
                 checked={showUnratedOnly}
                 onChange={(e) => setShowUnratedOnly(e.target.checked)}

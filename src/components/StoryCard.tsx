@@ -2,16 +2,35 @@ import React, { useState } from 'react';
 import { StoryCluster } from '../types';
 import { BiasBar } from './BiasBar';
 import { VoteButtons } from './VoteButtons';
+import { splitHighlightSegments } from '../lib/storySearch';
+import { getArticleAccessTier } from '../services/outletRegistry';
 
 interface StoryCardProps {
   cluster: StoryCluster;
   variant?: 'hero' | 'standard' | 'compact';
+  highlightTerms?: string[];
   onSelectStory: (cluster: StoryCluster) => void;
+}
+
+function renderHighlightedText(text: string, terms?: string[]): React.ReactNode {
+  if (!terms || terms.length === 0) return text;
+  const segments = splitHighlightSegments(text, terms);
+  if (segments.length === 1 && !segments[0].match) return text;
+  return segments.map((seg, i) =>
+    seg.match ? (
+      <mark key={i} className="search-hit">
+        {seg.text}
+      </mark>
+    ) : (
+      <React.Fragment key={i}>{seg.text}</React.Fragment>
+    )
+  );
 }
 
 export const StoryCard: React.FC<StoryCardProps> = ({
   cluster,
   variant = 'standard',
+  highlightTerms,
   onSelectStory,
 }) => {
   const [imageError, setImageError] = useState(false);
@@ -27,6 +46,8 @@ export const StoryCard: React.FC<StoryCardProps> = ({
     blindspot,
     articles,
     analysisSummary,
+    hiddenPaywalledCount = 0,
+    hiddenLowFactualityCount = 0,
   } = cluster;
 
   const paragraphs =
@@ -52,6 +73,8 @@ export const StoryCard: React.FC<StoryCardProps> = ({
 
   const outletTags = Array.from(new Set(articles.map(a => a.outlet?.name || a.sourceName))).slice(0, 4);
   const cardClassName = `story-card ${variant === 'hero' ? 'hero-layout' : 'standard-layout'}`;
+  const singleAccessTier =
+    articles.length === 1 ? getArticleAccessTier(articles[0]) : null;
 
   return (
     <div className="story-card-slot">
@@ -70,17 +93,44 @@ export const StoryCard: React.FC<StoryCardProps> = ({
                   High Spin
                 </span>
               )}
+              {singleAccessTier && (
+                <span className={`access-badge access-${singleAccessTier}`}>
+                  {singleAccessTier === 'hard-paywall'
+                    ? 'Paywall'
+                    : singleAccessTier === 'metered'
+                      ? 'Metered'
+                      : 'Free'}
+                </span>
+              )}
+              {hiddenPaywalledCount > 0 && (
+                <span
+                  className="meta-chip filter-hidden-chip tabular-nums"
+                  title="Paywalled or metered articles excluded by active filter"
+                >
+                  {hiddenPaywalledCount} paywalled hidden
+                </span>
+              )}
+              {hiddenLowFactualityCount > 0 && (
+                <span
+                  className="meta-chip filter-hidden-chip tabular-nums"
+                  title="Lower-factuality articles excluded by active filter"
+                >
+                  {hiddenLowFactualityCount} lower-fact hidden
+                </span>
+              )}
             </div>
             {blindspot && <span className="blindspot-badge">{blindspot.label}</span>}
           </div>
 
-          <h3 className="story-headline">{headline}</h3>
+          <h3 className="story-headline">
+            {renderHighlightedText(headline, highlightTerms)}
+          </h3>
 
           {paragraphs.length > 0 && (
             <div className="story-summary-block">
               {paragraphs.map((para, idx) => (
                 <p key={idx} className="story-summary-para">
-                  {para}
+                  {idx === 0 ? renderHighlightedText(para, highlightTerms) : para}
                 </p>
               ))}
             </div>
