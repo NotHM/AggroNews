@@ -1,6 +1,11 @@
 /// <reference types="vite/client" />
 import { RawArticle, SourceStatus, ByokConfig, ArticleCategory } from '../types';
-import { get, set, del } from 'idb-keyval';
+import {
+  ephemeralIdbDel,
+  ephemeralIdbGet,
+  ephemeralIdbSet,
+  getPurgeEpoch,
+} from '../lib/ephemeralIdb';
 import { normalizeDomain, extractDomainFromIconUrl } from './outletRegistry';
 
 const CACHE_KEY = 'aggronews:feed_cache_v2';
@@ -156,8 +161,8 @@ export function saveByokConfig(cfg: ByokConfig): void {
 
 export async function clearFeedCache(): Promise<void> {
   try {
-    await del(CACHE_KEY);
-    await del('aggronews:feed_cache_v1');
+    await ephemeralIdbDel(CACHE_KEY);
+    await ephemeralIdbDel('aggronews:feed_cache_v1');
   } catch {}
 }
 
@@ -283,10 +288,11 @@ export async function fetchLiveArticles(options?: {
   const force = options?.forceRefresh || false;
   const byok = options?.byok || loadByokConfig();
   const updateStatus = options?.onSourceUpdate;
+  const startEpoch = getPurgeEpoch();
 
   if (!force) {
     try {
-      const cached = await get<{ articles: RawArticle[]; statuses: SourceStatus[]; timestamp: number }>(CACHE_KEY);
+      const cached = await ephemeralIdbGet<{ articles: RawArticle[]; statuses: SourceStatus[]; timestamp: number }>(CACHE_KEY);
       if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
         return { articles: cached.articles, statuses: cached.statuses, fromCache: true };
       }
@@ -673,13 +679,15 @@ export async function fetchLiveArticles(options?: {
     uniqueArticles.push(art);
   }
 
-  try {
-    await set(CACHE_KEY, {
-      articles: uniqueArticles,
-      statuses,
-      timestamp: Date.now(),
-    });
-  } catch {}
+  if (getPurgeEpoch() === startEpoch) {
+    try {
+      await ephemeralIdbSet(CACHE_KEY, {
+        articles: uniqueArticles,
+        statuses,
+        timestamp: Date.now(),
+      });
+    } catch {}
+  }
 
   return {
     articles: uniqueArticles,

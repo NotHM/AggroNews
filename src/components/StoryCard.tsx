@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { StoryCluster } from '../types';
 import { BiasBar } from './BiasBar';
+import { VoteButtons } from './VoteButtons';
 
 interface StoryCardProps {
   cluster: StoryCluster;
@@ -88,9 +89,12 @@ export const StoryCard: React.FC<StoryCardProps> = ({
           <BiasBar bias={bias} blindspot={blindspot} mode="compact" showLabels={true} />
 
           <div className="story-footer">
-            <span className="tabular-nums">
-              {uniqueOutletCount} {uniqueOutletCount === 1 ? 'source' : 'sources'} · {formatTimeAgo(latestPublishedAt)}
-            </span>
+            <div className="story-footer-left">
+              <span className="tabular-nums">
+                {uniqueOutletCount} {uniqueOutletCount === 1 ? 'source' : 'sources'} · {formatTimeAgo(latestPublishedAt)}
+              </span>
+              <VoteButtons targetKey={cluster.id} labelContext={headline} cluster={cluster} />
+            </div>
             <div className="outlets-preview">
               {outletTags.map((name, i) => (
                 <span key={i} className="outlet-tag">{name}</span>

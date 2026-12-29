@@ -66,3 +66,12 @@ export async function clusterArticlesAsync(
   const res = await analyzeAndClusterAsync(articles, registry, algoConfig);
   return res.clusters;
 }
+
+export function terminateClusterWorker(): boolean {
+  if (!worker) return false;
+  try {
+    worker.terminate();
+  } catch {}
+  worker = null;
+  return true;
+}

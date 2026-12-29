@@ -73,6 +73,18 @@ export function recordArticleRead(article: EnrichedArticle, clusterId: string): 
 
 export function clearReadingHistory(): void {
   safeRemoveItem(STORAGE_KEY);
+  memoryStorage.clear();
+}
+
+export function getReadingHistoryEntries(): ReadingLogEntry[] {
+  const raw = safeGetItem(STORAGE_KEY);
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
 }
 
 export function exportReadingHistoryJson(): string {

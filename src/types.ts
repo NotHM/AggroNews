@@ -218,3 +218,91 @@ export interface ReadingProfile {
   blindspotWarning: string | null;
   recent: ReadingLogEntry[];
 }
+
+export type VoteValue = 1 | -1 | 0;
+export type VoteTargetKind = 'story' | 'article';
+
+export interface P2PVoteDelta {
+  targetKey: string;
+  voterToken: string;
+  vote: VoteValue;
+  seq: number;
+  tsBucket: number;
+}
+
+export interface VoteTally {
+  up: number;
+  down: number;
+  score: number;
+  myVote: VoteValue;
+}
+
+export interface LocalVoteSignalRecord {
+  targetKey: string;
+  kind: VoteTargetKind;
+  vote: 1 | -1;
+  seq: number;
+  votedAt: string;
+  headline: string;
+  sourceName?: string;
+  domain?: string;
+  category: ArticleCategory;
+  itemBiasScore: number;
+  predictedBias: BiasRating;
+  leftShare: number;
+  centerShare: number;
+  rightShare: number;
+  objectivityScore: number;
+  sensationalismScore: number;
+  blindspotSide: 'left' | 'right' | null;
+  matchedTerms: string[];
+}
+
+export interface P2PMeshStatus {
+  transport: 'webrtc+tab' | 'tab-only' | 'offline';
+  connectedPeers: number;
+  totalAnonVotesTracked: number;
+  myVoteCount: number;
+}
+
+export interface TopicAffinityEntry {
+  category: ArticleCategory;
+  voteCount: number;
+  inferredScore: number;
+  inferredBias: BiasRating;
+}
+
+export interface PersonalBiasInference {
+  algoVersion: string;
+  hasSignals: boolean;
+  inferredScore: number;
+  inferredBias: BiasRating;
+  confidence: number;
+  upvotesCount: number;
+  downvotesCount: number;
+  readsIncludedCount: number;
+  affinityLeftPct: number;
+  affinityCenterPct: number;
+  affinityRightPct: number;
+  objectivityAffinity: number;
+  spinTolerance: 'low' | 'moderate' | 'high';
+  editorialArchetype: string;
+  explanation: string;
+  topicAffinities: TopicAffinityEntry[];
+  recentVotes: LocalVoteSignalRecord[];
+}
+
+export interface PurgeReport {
+  votesRetracted: number;
+  localStorageKeysCleared: number;
+  sessionStorageKeysCleared: number;
+  cookiesCleared: number;
+  indexedDbsDeleted: number;
+  cachesDeleted: number;
+  opfsEntriesRemoved: number;
+  serviceWorkersUnregistered: number;
+  historyEntriesRewound: number;
+  workersTerminated: number;
+  completedAt: string;
+}
+

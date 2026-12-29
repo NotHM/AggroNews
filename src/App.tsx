@@ -5,6 +5,8 @@ import {
   EnrichedArticle,
   OutletEmpiricalStats,
   OutletInfo,
+  P2PMeshStatus,
+  PurgeReport,
   RawArticle,
   SourceStatus,
   StoryCluster,
@@ -12,6 +14,8 @@ import {
 } from './types';
 import { loadOutletRegistry } from './services/outletRegistry';
 import { loadSnapshotArticles, fetchLiveArticles, loadByokConfig } from './services/newsFetcher';
+import { p2pVotes } from './services/p2pVotes';
+import { recordSpaNavigation } from './services/privacyPurge';
 import { analyzeAndClusterAsync } from './workers/clusterClient';
 import {
   ALGO_VERSION,
@@ -57,6 +61,13 @@ export function App() {
   const [selectedClusterForModal, setSelectedClusterForModal] = useState<StoryCluster | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [myBiasDashboardCounterVal, setMyBiasDashboardCounterVal] = useState(0);
+  const [meshStatus, setMeshStatus] = useState<P2PMeshStatus>(() => p2pVotes.getMeshStatus());
+
+  useEffect(() => {
+    const syncMesh = () => setMeshStatus(p2pVotes.getMeshStatus());
+    syncMesh();
+    return p2pVotes.subscribeGlobal(syncMesh);
+  }, []);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -221,13 +232,20 @@ export function App() {
   };
 
   const handleNavigate = (route: string) => {
+    if (window.location.hash !== route) {
+      recordSpaNavigation();
+    }
     window.location.hash = route;
     setCurrentRoute(route);
   };
 
   const handleSelectStory = (cluster: StoryCluster) => {
+    const nextHash = `#/story/${cluster.id}`;
+    if (window.location.hash !== nextHash) {
+      recordSpaNavigation();
+    }
     setSelectedClusterForModal(cluster);
-    window.location.hash = `#/story/${cluster.id}`;
+    window.location.hash = nextHash;
   };
 
   const handleCloseModal = () => {
@@ -240,6 +258,47 @@ export function App() {
   const handleReadArticle = (article: EnrichedArticle, clusterId: string) => {
     recordArticleRead(article, clusterId);
     setMyBiasDashboardCounterVal(c => c + 1);
+  };
+
+  const handlePurgeComplete = (report: PurgeReport) => {
+    setCurrentRoute('#/');
+    setSelectedClusterForModal(null);
+    setSettingsOpen(false);
+    setSearchQuery('');
+    setSelectedTopic('all');
+    setMultiSourceOnly(false);
+    setHighFactualityOnly(false);
+    setHidePaywalled(false);
+    setSortBy('rank');
+    const cleanAlgo = loadBiasAlgoSettings();
+    setAlgoConfig(cleanAlgo);
+    setMyBiasDashboardCounterVal(c => c + 1);
+
+    // Refresh clean snapshot baseline in background so no live-merged state lingers
+    void (async () => {
+      try {
+        const snap = await loadSnapshotArticles();
+        setAllArticles(snap.articles);
+        setSourceStatuses([snap.status]);
+        if (Object.keys(registry).length > 0 && snap.articles.length > 0) {
+          const updated = await analyzeAndClusterAsync(snap.articles, registry, cleanAlgo);
+          setClusters(updated.clusters);
+          setOutletStats(updated.outletStats);
+        }
+      } catch {}
+    })();
+
+    const parts = [
+      `${report.votesRetracted} vote${report.votesRetracted === 1 ? '' : 's'}`,
+      `${report.localStorageKeysCleared + report.sessionStorageKeysCleared} storage keys`,
+      `${report.cookiesCleared} cookies`,
+      `${report.indexedDbsDeleted} DBs`,
+      `${report.cachesDeleted} caches`,
+    ];
+    if (report.historyEntriesRewound > 0) {
+      parts.push(`${report.historyEntriesRewound} history steps`);
+    }
+    showToast(`Purged clean: ${parts.join(', ')} cleared.`);
   };
 
   // Filtering & Sorting clusters
@@ -299,6 +358,13 @@ export function App() {
   const totalArticleCount = allArticles.length;
   const uniqueOutletCount = outletStats.length;
 
+  const p2pLabel =
+    meshStatus.transport === 'webrtc+tab'
+      ? `Anon P2P: ${meshStatus.connectedPeers} peer${meshStatus.connectedPeers === 1 ? '' : 's'} · ${meshStatus.totalAnonVotesTracked} votes`
+      : meshStatus.transport === 'tab-only'
+        ? `Anon P2P: Tab sync · ${meshStatus.totalAnonVotesTracked} votes`
+        : 'Anon P2P: Local';
+
   return (
     <div className="app-container">
       <Header
@@ -307,6 +373,8 @@ export function App() {
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         onOpenSettings={() => setSettingsOpen(true)}
+        onPurgeComplete={handlePurgeComplete}
+        myBiasTrigger={myBiasDashboardCounterVal}
         clusters={clusters}
       />
 
@@ -324,6 +392,7 @@ export function App() {
           {totalArticleCount} articles · {uniqueOutletCount} unique outlets · {clusters.length} clusters
         </span>
         <div className="status-bar-right">
+          <span className="p2p-status-chip tabular-nums">{p2pLabel}</span>
           <span className="meta-chip">{ALGO_VERSION}: {algoConfig.mode}</span>
           <button
             className="btn"
@@ -352,7 +421,10 @@ export function App() {
           outletStats={outletStats}
         />
       ) : currentRoute === '#/my-bias' ? (
-        <MyBiasDashboard onRefreshTrigger={myBiasDashboardCounterVal} />
+        <MyBiasDashboard
+          onRefreshTrigger={myBiasDashboardCounterVal}
+          onPurgeComplete={handlePurgeComplete}
+        />
       ) : (
         <>
           <h1 className="visually-hidden">AggroNews Top Stories</h1>

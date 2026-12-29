@@ -3,6 +3,8 @@ import { StoryCluster, EnrichedArticle } from '../types';
 import { BiasBar } from './BiasBar';
 import { sanitizeExternalUrl } from '../services/newsFetcher';
 import { ALGO_VERSION } from '../lib/biasAnalyzer';
+import { getArticleVoteKey } from '../lib/personalBiasAlgo';
+import { VoteButtons } from './VoteButtons';
 
 interface StoryCompareDialogProps {
   cluster: StoryCluster | null;
@@ -109,7 +111,13 @@ export const StoryCompareDialog: React.FC<StoryCompareDialogProps> = ({
       <div className="dialog-body">
         {briefingParagraphs.length > 0 && (
           <div className="briefing-box">
-            <div className="summary-label">STORY BRIEFING</div>
+            <div className="briefing-box-header">
+              <div className="summary-label" style={{ marginBottom: 0 }}>STORY BRIEFING</div>
+              <div className="briefing-vote-row">
+                <span className="summary-label" style={{ marginBottom: 0 }}>ANON P2P STORY RATING</span>
+                <VoteButtons targetKey={cluster.id} labelContext={headline} cluster={cluster} />
+              </div>
+            </div>
             <div className="story-summary-block">
               {briefingParagraphs.map((para, idx) => (
                 <p key={idx} className="story-summary-para">
@@ -326,9 +334,20 @@ const ArticleItem: React.FC<ArticleItemProps> = ({ article, clusterId, onReadArt
           )}
         </div>
       )}
-      <div className="article-item-meta" style={{ marginTop: 'auto', paddingTop: '0.4rem', borderTop: '1px solid var(--border-subtle)' }}>
-        <span>Fact: {factLabel}</span>
-        <span>{paywall ? 'Paywall' : 'Free'} · {ownerLabel}</span>
+      <div className="article-footer-row">
+        <div className="article-item-meta">
+          <span>Fact: {factLabel}</span>
+          <span>{paywall ? 'Paywall' : 'Free'} · {ownerLabel}</span>
+        </div>
+        <div className="article-item-meta">
+          <span style={{ fontSize: '0.68rem' }}>Rate framing:</span>
+          <VoteButtons
+            targetKey={getArticleVoteKey(article)}
+            labelContext={`${outletName}: ${article.title}`}
+            article={article}
+            size="sm"
+          />
+        </div>
       </div>
     </div>
   );

@@ -1359,3 +1359,357 @@ dialog::backdrop {
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+
+/* Anonymous P2P Vote Buttons */
+.story-footer-left {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.vote-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.vote-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-block-size: 28px;
+  min-inline-size: 46px;
+  justify-content: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.vote-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--text-muted);
+  background: var(--surface);
+}
+
+.vote-btn:active {
+  transform: scale(0.96);
+}
+
+.vote-btn:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+.vote-btn.is-up {
+  color: #15803d;
+  border-color: rgba(22, 163, 74, 0.55);
+  background: rgba(22, 163, 74, 0.12);
+}
+
+.vote-btn.is-down {
+  color: var(--c-right);
+  border-color: rgba(220, 38, 38, 0.5);
+  background: rgba(220, 38, 38, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  .vote-btn.is-up {
+    color: #4ade80;
+    border-color: rgba(74, 222, 128, 0.5);
+    background: rgba(74, 222, 128, 0.14);
+  }
+}
+
+.vote-group-sm .vote-btn {
+  min-block-size: 26px;
+  min-inline-size: 40px;
+  padding: 0.12rem 0.45rem;
+  font-size: 0.68rem;
+}
+
+.vote-icon {
+  flex-shrink: 0;
+}
+
+.briefing-box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.briefing-vote-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.article-footer-row {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+/* Nav Bias Indicator Chip */
+.nav-bias-chip {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.chip-left {
+  background: rgba(29, 78, 216, 0.14);
+  color: var(--c-left);
+}
+
+.chip-right {
+  background: rgba(185, 28, 28, 0.14);
+  color: var(--c-right);
+}
+
+.chip-center {
+  background: var(--border);
+  color: var(--text-primary);
+}
+
+.chip-left-border {
+  color: var(--c-left);
+}
+
+.chip-right-border {
+  color: var(--c-right);
+}
+
+.chip-center-border {
+  color: var(--c-center);
+}
+
+/* Two-Tone Medicinal Capsule Pill Purge Button */
+.privacy-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 34px;
+  padding: 0.35rem 0.9rem 0.35rem 0.55rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--c-right);
+  background: linear-gradient(90deg, rgba(185, 28, 28, 0.14) 0%, var(--surface) 44%);
+  color: var(--c-right);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.privacy-pill-btn:hover:not(:disabled) {
+  background: var(--c-right);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.privacy-pill-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.privacy-pill-btn:focus-visible {
+  outline: 2px solid var(--c-right);
+  outline-offset: 2px;
+}
+
+.privacy-pill-btn.is-wiped {
+  border-color: #15803d;
+  background: rgba(22, 163, 74, 0.14);
+  color: #15803d;
+}
+
+@media (prefers-color-scheme: dark) {
+  .privacy-pill-btn {
+    background: linear-gradient(90deg, rgba(248, 113, 113, 0.2) 0%, var(--surface) 44%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+  .privacy-pill-btn:hover:not(:disabled) {
+    background: #b91c1c;
+    border-color: #f87171;
+    color: #ffffff;
+  }
+  .privacy-pill-btn.is-wiped {
+    border-color: #4ade80;
+    background: rgba(74, 222, 128, 0.16);
+    color: #4ade80;
+  }
+}
+
+.capsule-pill-graphic {
+  position: relative;
+  display: inline-flex;
+  width: 28px;
+  height: 14px;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 1.5px solid rgba(20, 20, 19, 0.28);
+  flex-shrink: 0;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.35);
+}
+
+.pill-half-left {
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+  border-right: 1px solid rgba(20, 20, 19, 0.22);
+}
+
+.pill-half-right {
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(180deg, #ffffff 0%, #e7e5e4 100%);
+}
+
+.privacy-pill-label {
+  white-space: nowrap;
+}
+
+/* My Bias Dashboard Header & AggroAffinity-v1.0 Hero Panel */
+.dashboard-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background: var(--surface);
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.dashboard-header-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.affinity-hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.affinity-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.affinity-kpis {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.affinity-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 78px;
+}
+
+.affinity-kpi-val {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.affinity-explanation {
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  line-height: 1.55;
+  max-width: 78ch;
+}
+
+.affinity-split-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.topic-affinity-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.blindspot-warning-banner {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  color: var(--c-right);
+  font-weight: 500;
+}
+
+.recent-vote-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: var(--surface-subtle);
+  border-radius: 6px;
+  gap: 1rem;
+}
+
+.recent-vote-headline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.recent-vote-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* Status bar mesh chip tweak */
+.p2p-status-chip {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-primary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.14rem 0.45rem;
+  border-radius: 4px;
+}
+

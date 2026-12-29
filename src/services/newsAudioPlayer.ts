@@ -417,6 +417,70 @@ class NewsAudioPlayerController {
       void audio.play().catch(() => {});
     }
   }
+
+  purgeAndReset(): boolean {
+    const hadSession =
+      this.worker !== null ||
+      this.audioEl !== null ||
+      this.readyChunks.length > 0 ||
+      this.queue.length > 0;
+
+    this.wantPlaying = false;
+    this.synthLoopActive = false;
+
+    if (this.audioEl) {
+      try {
+        this.audioEl.pause();
+        this.audioEl.removeAttribute('src');
+        this.audioEl.load();
+      } catch {}
+    }
+
+    if (this.activeObjectUrl) {
+      try {
+        URL.revokeObjectURL(this.activeObjectUrl);
+      } catch {}
+      this.activeObjectUrl = null;
+    }
+
+    for (const p of this.pendingSynth.values()) {
+      try {
+        p.reject(new Error('Session purged'));
+      } catch {}
+    }
+    this.pendingSynth.clear();
+
+    if (this.worker) {
+      try {
+        this.worker.terminate();
+      } catch {}
+      this.worker = null;
+    }
+    this.workerReadyPromise = null;
+
+    this.queue = [];
+    this.readyChunks = [];
+    this.playingIndex = 0;
+
+    this.emit({
+      status: 'idle',
+      modelLoadPct: 0,
+      targetSeconds: TARGET_CATCHUP_SECONDS,
+      generatedSeconds: 0,
+      playedSeconds: 0,
+      realTimeFactor: 0,
+      audioSecPerMin: 0,
+      etaSecondsToFullHour: null,
+      chunksGenerated: 0,
+      chunksTotal: 0,
+      isGeneratingBackground: false,
+      currentStoryId: null,
+      currentStoryHeadline: null,
+      errorMessage: undefined,
+    });
+
+    return hadSession;
+  }
 }
 
 export const newsAudioPlayer = new NewsAudioPlayerController();

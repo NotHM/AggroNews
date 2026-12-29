@@ -1,51 +1,106 @@
 import React, { useEffect, useState } from 'react';
-import { ReadingProfile } from '../types';
-import { getReadingProfile, clearReadingHistory, exportReadingHistoryJson } from '../lib/readingHistory';
+import { PersonalBiasInference, PurgeReport, ReadingProfile } from '../types';
+import {
+  exportReadingHistoryJson,
+  getReadingHistoryEntries,
+  getReadingProfile,
+} from '../lib/readingHistory';
+import {
+  AFFINITY_ALGO_VERSION,
+  formatBiasLabel,
+  getSampleLocalVotes,
+  inferPersonalBiasProfile,
+} from '../lib/personalBiasAlgo';
+import { p2pVotes } from '../services/p2pVotes';
 import { sanitizeExternalUrl } from '../services/newsFetcher';
+import { PrivacyPillButton } from './PrivacyPillButton';
 
 interface MyBiasDashboardProps {
   onRefreshTrigger?: number;
+  onPurgeComplete: (report: PurgeReport) => void;
 }
 
-export const MyBiasDashboard: React.FC<MyBiasDashboardProps> = ({ onRefreshTrigger }) => {
+export const MyBiasDashboard: React.FC<MyBiasDashboardProps> = ({
+  onRefreshTrigger,
+  onPurgeComplete,
+}) => {
   const [profile, setProfile] = useState<ReadingProfile | null>(null);
+  const [affinity, setAffinity] = useState<PersonalBiasInference | null>(null);
   const [useSample, setUseSample] = useState(false);
 
   const loadData = () => {
-    const p = getReadingProfile(useSample);
-    setProfile(p);
+    const readProfile = getReadingProfile(useSample);
+    setProfile(readProfile);
+    if (useSample) {
+      setAffinity(inferPersonalBiasProfile(getSampleLocalVotes(), []));
+    } else {
+      setAffinity(
+        inferPersonalBiasProfile(
+          p2pVotes.getLocalVotes(),
+          getReadingHistoryEntries()
+        )
+      );
+    }
   };
 
   useEffect(() => {
     loadData();
+    return p2pVotes.subscribeGlobal(loadData);
   }, [useSample, onRefreshTrigger]);
 
-  const handleClear = () => {
-    if (confirm('Are you sure you want to clear your local reading history?')) {
-      clearReadingHistory();
-      setUseSample(false);
-      loadData();
-    }
-  };
-
   const handleExport = () => {
-    exportReadingHistoryJson();
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      readingHistory: JSON.parse(exportReadingHistoryJson() || '[]'),
+      localVotes: p2pVotes.getLocalVotes(),
+      inferredProfile: affinity,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'aggronews-my-bias-export.json';
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
-  if (!profile) return null;
+  if (!profile || !affinity) return null;
 
-  const { totalRead, leftPct, centerPct, rightPct, unratedCount, factualityCounts, ownershipCounts, topOutlets, blindspotWarning, recent } = profile;
+  const {
+    totalRead,
+    leftPct,
+    centerPct,
+    rightPct,
+    factualityCounts,
+    ownershipCounts,
+    topOutlets,
+    blindspotWarning,
+    recent,
+  } = profile;
+
+  const markerLeftPct = Math.max(0, Math.min(100, ((affinity.inferredScore + 2) / 4) * 100));
+  const biasClass =
+    affinity.inferredBias === 'left' || affinity.inferredBias === 'lean-left'
+      ? 'bias-pill chip-left-border'
+      : affinity.inferredBias === 'right' || affinity.inferredBias === 'lean-right'
+        ? 'bias-pill chip-right-border'
+        : 'bias-pill chip-center-border';
+
+  const scoreFormatted =
+    affinity.inferredScore > 0
+      ? `+${affinity.inferredScore.toFixed(2)}`
+      : affinity.inferredScore.toFixed(2);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', background: 'var(--surface)', padding: '1.25rem 1.5rem', borderRadius: '8px', border: '1px solid var(--border)' }}>
+      <div className="dashboard-header-bar">
         <div>
-          <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.75rem', marginBottom: '0.25rem' }}>My Bias & Reading Profile</h2>
-          <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>
-            100% private local analytics tracking your reading diet across political bias, factuality, and ownership. Stored entirely in your browser.
+          <h1 className="algo-page-title">My Bias &amp; Reading Profile</h1>
+          <p className="algo-subtitle">
+            Private on-device inference powered by your anonymous thumbs up/down votes and reading diet. Votes propagate as unlinkable SHA-256 tokens — no peer can trace your profile.
           </p>
         </div>
-        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+        <div className="dashboard-header-actions">
           <label className="checkbox-label">
             <input
               type="checkbox"
@@ -54,21 +109,160 @@ export const MyBiasDashboard: React.FC<MyBiasDashboardProps> = ({ onRefreshTrigg
             />
             Preview Sample Profile
           </label>
-          <button className="btn" onClick={handleExport}>Export JSON</button>
-          <button className="btn" onClick={handleClear} style={{ color: 'var(--c-right)' }}>Clear History</button>
+          <button type="button" className="btn" onClick={handleExport}>Export JSON</button>
+          <PrivacyPillButton
+            id="dashboard-privacy-pill-btn"
+            onPurgeComplete={(report) => {
+              setUseSample(false);
+              onPurgeComplete(report);
+            }}
+          />
         </div>
       </div>
 
+      {/* AggroAffinity-v1.0 Personal Bias Inference Hero Panel */}
+      <section className="affinity-hero-card" aria-label="Personal bias inference">
+        <div className="affinity-hero-top">
+          <div>
+            <div className="summary-label">{AFFINITY_ALGO_VERSION} · ON-DEVICE VOTE INFERENCE</div>
+            <div className="tester-score-row" style={{ marginTop: '0.35rem' }}>
+              <span className={biasClass}>
+                {affinity.hasSignals ? formatBiasLabel(affinity.inferredBias) : 'Needs Votes'}
+              </span>
+              {affinity.hasSignals && (
+                <>
+                  <span className="meta-chip tabular-nums">Score {scoreFormatted}</span>
+                  <span className="meta-chip tabular-nums">Confidence {affinity.confidence}%</span>
+                  <span className="meta-chip">{affinity.editorialArchetype}</span>
+                </>
+              )}
+            </div>
+          </div>
+          <div className="affinity-kpis">
+            <div className="affinity-kpi">
+              <span className="summary-label" style={{ marginBottom: 0 }}>OBJECTIVITY</span>
+              <span className="affinity-kpi-val tabular-nums">
+                {affinity.hasSignals ? `${affinity.objectivityAffinity}/100` : '—'}
+              </span>
+            </div>
+            <div className="affinity-kpi">
+              <span className="summary-label" style={{ marginBottom: 0 }}>SPIN TOLERANCE</span>
+              <span className="affinity-kpi-val" style={{ textTransform: 'capitalize' }}>
+                {affinity.hasSignals ? affinity.spinTolerance : '—'}
+              </span>
+            </div>
+            <div className="affinity-kpi">
+              <span className="summary-label" style={{ marginBottom: 0 }}>SIGNALS</span>
+              <span className="affinity-kpi-val tabular-nums">
+                +{affinity.upvotesCount} / -{affinity.downvotesCount}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="spectrum-meter">
+          <div className="spectrum-track">
+            <div
+              className="spectrum-marker"
+              style={{ left: `${markerLeftPct}%` }}
+              aria-hidden="true"
+            />
+          </div>
+          <div className="spectrum-scale">
+            <span>Left (-2.00)</span>
+            <span>Lean Left</span>
+            <span>Center (0.00)</span>
+            <span>Lean Right</span>
+            <span>Right (+2.00)</span>
+          </div>
+        </div>
+
+        <p className="affinity-explanation">{affinity.explanation}</p>
+
+        {affinity.hasSignals && (
+          <div className="affinity-split-block">
+            <div className="bias-bar-container" style={{ height: '12px' }}>
+              {affinity.affinityLeftPct > 0 && (
+                <div className="bias-segment seg-left" style={{ width: `${affinity.affinityLeftPct}%` }} />
+              )}
+              {affinity.affinityCenterPct > 0 && (
+                <div className="bias-segment seg-center" style={{ width: `${affinity.affinityCenterPct}%` }} />
+              )}
+              {affinity.affinityRightPct > 0 && (
+                <div className="bias-segment seg-right" style={{ width: `${affinity.affinityRightPct}%` }} />
+              )}
+            </div>
+            <div className="bias-bar-labels">
+              <span style={{ color: 'var(--c-left)' }}>Left Affinity: {affinity.affinityLeftPct}%</span>
+              <span style={{ color: 'var(--c-center)' }}>Center Affinity: {affinity.affinityCenterPct}%</span>
+              <span style={{ color: 'var(--c-right)' }}>Right Affinity: {affinity.affinityRightPct}%</span>
+            </div>
+          </div>
+        )}
+
+        {affinity.topicAffinities.length > 0 && (
+          <div className="topic-affinity-row">
+            <span className="summary-label" style={{ marginBottom: 0 }}>BY TOPIC:</span>
+            {affinity.topicAffinities.map((t) => (
+              <span key={t.category} className="meta-chip tabular-nums" style={{ textTransform: 'capitalize' }}>
+                {t.category}: {formatBiasLabel(t.inferredBias)} ({t.inferredScore > 0 ? `+${t.inferredScore.toFixed(2)}` : t.inferredScore.toFixed(2)}, {t.voteCount})
+              </span>
+            ))}
+          </div>
+        )}
+      </section>
+
       {blindspotWarning && (
-        <div style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', padding: '1rem 1.25rem', borderRadius: '8px', color: 'var(--c-right)', fontWeight: 500 }}>
-          ⚠️ <strong>Blindspot Warning:</strong> {blindspotWarning}
+        <div className="blindspot-warning-banner">
+          <strong>Blindspot Warning:</strong> {blindspotWarning}
         </div>
       )}
 
+      {/* Recent Thumbs Up / Down Signals */}
+      <div className="dashboard-card">
+        <h2 className="dashboard-card-title">Recent Thumbs Up &amp; Down Signals ({affinity.recentVotes.length})</h2>
+        {affinity.recentVotes.length === 0 ? (
+          <div className="algo-muted" style={{ fontStyle: 'italic' }}>
+            No votes recorded yet. Click thumbs up or thumbs down on any story card or article comparison column.
+          </div>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+            {affinity.recentVotes.slice(0, 20).map((v) => (
+              <div key={v.targetKey} className="recent-vote-row">
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', minWidth: 0 }}>
+                  <div className="recent-vote-headline">
+                    <span className={`meta-chip ${v.vote === 1 ? 'sig-fact-anchor' : 'sig-right-framing'}`}>
+                      {v.vote === 1 ? 'Thumbs Up' : 'Thumbs Down'}
+                    </span>
+                    <span style={{ fontFamily: 'var(--font-serif)', fontWeight: 600 }}>{v.headline}</span>
+                  </div>
+                  <div className="recent-vote-meta tabular-nums">
+                    <span style={{ textTransform: 'capitalize' }}>{v.kind}</span>
+                    {v.sourceName && <span>{v.sourceName}</span>}
+                    <span>Item Bias: {formatBiasLabel(v.predictedBias)} ({v.itemBiasScore > 0 ? `+${v.itemBiasScore.toFixed(2)}` : v.itemBiasScore.toFixed(2)})</span>
+                    <span>Obj {v.objectivityScore} · Spin {v.sensationalismScore}</span>
+                  </div>
+                </div>
+                {!useSample && (
+                  <button
+                    type="button"
+                    className="btn"
+                    style={{ padding: '0.25rem 0.65rem', fontSize: '0.78rem', flexShrink: 0 }}
+                    onClick={() => void p2pVotes.removeLocalVote(v.targetKey)}
+                  >
+                    Undo
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
       <div className="dashboard-grid">
-        {/* Personal Bias Spectrum */}
+        {/* Reading Diet Bias Spectrum */}
         <div className="dashboard-card">
-          <h3 className="dashboard-card-title">Personal Bias Spectrum ({totalRead} articles read)</h3>
+          <h2 className="dashboard-card-title">Reading Diet Spectrum ({totalRead} articles read)</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <div className="bias-bar-container" style={{ height: '16px' }}>
               {leftPct > 0 && <div className="bias-segment seg-left" style={{ width: `${leftPct}%` }} title={`Left: ${leftPct}%`} />}
@@ -82,13 +276,13 @@ export const MyBiasDashboard: React.FC<MyBiasDashboardProps> = ({ onRefreshTrigg
             </div>
           </div>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-            Balanced news diets include balanced proportions of Left, Center, and Right reporting.
+            Passive article clicks are weighted at 0.22× relative to your explicit thumbs up/down votes.
           </p>
         </div>
 
         {/* Factuality Score Mix */}
         <div className="dashboard-card">
-          <h3 className="dashboard-card-title">Factuality Score Mix</h3>
+          <h2 className="dashboard-card-title">Factuality Score Mix</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             {Object.entries(factualityCounts).map(([fact, count]) => (
               <div key={fact} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.9rem' }}>
@@ -101,7 +295,7 @@ export const MyBiasDashboard: React.FC<MyBiasDashboardProps> = ({ onRefreshTrigg
 
         {/* Ownership Exposure */}
         <div className="dashboard-card">
-          <h3 className="dashboard-card-title">Ownership Exposure</h3>
+          <h2 className="dashboard-card-title">Ownership Exposure</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             {Object.entries(ownershipCounts).map(([own, count]) => (
               <div key={own} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.9rem' }}>
@@ -114,7 +308,7 @@ export const MyBiasDashboard: React.FC<MyBiasDashboardProps> = ({ onRefreshTrigg
 
         {/* Top Outlets */}
         <div className="dashboard-card">
-          <h3 className="dashboard-card-title">Top Read Outlets</h3>
+          <h2 className="dashboard-card-title">Top Read Outlets</h2>
           {topOutlets.length === 0 ? (
             <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>No outlets read yet. Click article links to build your reading history!</div>
           ) : (
@@ -132,18 +326,18 @@ export const MyBiasDashboard: React.FC<MyBiasDashboardProps> = ({ onRefreshTrigg
 
       {/* Recent Reads */}
       <div className="dashboard-card" style={{ gridColumn: '1 / -1' }}>
-        <h3 className="dashboard-card-title">Recent Reading Log</h3>
+        <h2 className="dashboard-card-title">Recent Reading Log</h2>
         {recent.length === 0 ? (
           <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>Your reading log is currently empty.</div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             {recent.map((entry, idx) => (
-              <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', padding: '0.75rem', background: 'var(--surface-subtle)', borderRadius: '6px', gap: '1rem' }}>
+              <div key={idx} className="recent-vote-row">
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
                   <a href={sanitizeExternalUrl(entry.url) || '#'} target="_blank" rel="noopener noreferrer" style={{ fontFamily: 'var(--font-serif)', fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)', textDecoration: 'none' }}>
                     {entry.title}
                   </a>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', display: 'flex', gap: '1rem' }}>
+                  <div className="recent-vote-meta">
                     <span>{entry.sourceName}</span>
                     <span>Bias: {entry.bias.replace('-', ' ')}</span>
                     <span>Owner: {entry.owner}</span>

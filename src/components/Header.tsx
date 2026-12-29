@@ -1,5 +1,9 @@
-import React from 'react';
-import { StoryCluster } from '../types';
+import React, { useEffect, useState } from 'react';
+import { BiasRating, PurgeReport, StoryCluster } from '../types';
+import { p2pVotes } from '../services/p2pVotes';
+import { getReadingHistoryEntries } from '../lib/readingHistory';
+import { formatBiasLabel, inferPersonalBiasProfile } from '../lib/personalBiasAlgo';
+import { PrivacyPillButton } from './PrivacyPillButton';
 
 interface HeaderProps {
   currentRoute: string;
@@ -7,6 +11,8 @@ interface HeaderProps {
   searchQuery: string;
   onSearchChange: (q: string) => void;
   onOpenSettings: () => void;
+  onPurgeComplete: (report: PurgeReport) => void;
+  myBiasTrigger?: number;
   clusters: StoryCluster[];
 }
 
@@ -16,8 +22,26 @@ export const Header: React.FC<HeaderProps> = ({
   searchQuery,
   onSearchChange,
   onOpenSettings,
+  onPurgeComplete,
+  myBiasTrigger = 0,
   clusters,
 }) => {
+  const [inferredBias, setInferredBias] = useState<BiasRating>('unrated');
+  const [hasSignals, setHasSignals] = useState(false);
+
+  useEffect(() => {
+    const syncBias = () => {
+      const profile = inferPersonalBiasProfile(
+        p2pVotes.getLocalVotes(),
+        getReadingHistoryEntries()
+      );
+      setHasSignals(profile.hasSignals);
+      setInferredBias(profile.inferredBias);
+    };
+    syncBias();
+    return p2pVotes.subscribeGlobal(syncBias);
+  }, [myBiasTrigger]);
+
   const blindspotCount = clusters.filter(c => c.blindspot !== null).length;
   const formattedDate = new Date().toLocaleDateString('en-US', {
     weekday: 'long',
@@ -25,6 +49,13 @@ export const Header: React.FC<HeaderProps> = ({
     month: 'long',
     day: 'numeric',
   });
+
+  const biasBadgeClass =
+    inferredBias === 'left' || inferredBias === 'lean-left'
+      ? 'nav-bias-chip chip-left'
+      : inferredBias === 'right' || inferredBias === 'lean-right'
+        ? 'nav-bias-chip chip-right'
+        : 'nav-bias-chip chip-center';
 
   return (
     <header className="masthead">
@@ -77,6 +108,9 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={(e) => { e.preventDefault(); onNavigate('#/my-bias'); }}
             >
               My Bias
+              {hasSignals && (
+                <span className={biasBadgeClass}>{formatBiasLabel(inferredBias)}</span>
+              )}
             </a>
           </li>
         </ul>
@@ -90,6 +124,10 @@ export const Header: React.FC<HeaderProps> = ({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             aria-label="Search stories and outlets"
+          />
+          <PrivacyPillButton
+            id="privacy-pill-purge-btn"
+            onPurgeComplete={onPurgeComplete}
           />
           <button
             id="open-settings-btn"
